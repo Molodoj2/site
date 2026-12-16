@@ -425,81 +425,6 @@ footer a:hover { color: var(--gold); }
 .prose p { color: var(--linen-soft); margin-top: 0.8em; }
 .prose a { color: var(--gold); }
 
-/* ---------- Forms ---------- */
-.order-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-.steps { margin: 28px 0; padding-left: 1.4em; display: grid; gap: 10px; color: var(--linen-soft); }
-.steps strong { color: var(--linen); font-weight: 600; }
-.steps li::marker { color: var(--gold); font-family: var(--serif); }
-
-.order-form { display: grid; gap: 18px; padding: clamp(20px, 3vw, 32px); background: var(--forest-deep); border: 1px solid var(--forest-line); border-radius: 6px; }
-.field { display: grid; gap: 6px; min-width: 0; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.field label { font-size: 0.95rem; color: var(--gold); }
-.field .opt { color: var(--linen-soft); font-size: 0.875rem; }
-.field input, .field select, .field textarea {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 12px;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--linen);
-  background: rgba(242, 237, 226, 0.06);
-  border: 1px solid rgba(227, 189, 130, 0.35);
-  border-radius: 6px;
-}
-.field select option, .field select optgroup { color: var(--ink); background: #fff; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
-.field input[readonly] { color: var(--gold); letter-spacing: 0.04em; }
-.field input:user-invalid { border-color: #f0a58a; }
-.order-price { font-family: var(--serif); font-size: var(--step-1); }
-.order-price output { color: var(--gold); font-weight: 600; }
-.form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.form-note { font-size: 0.875rem; color: var(--linen-soft); }
-.form-note a { color: var(--gold); }
-.order-result { padding: 16px; border: 1px dashed var(--gold); border-radius: 6px; display: grid; gap: 12px; }
-.order-result pre { white-space: pre-wrap; font: inherit; font-size: 0.95rem; color: var(--linen); }
-.order-result a { color: var(--gold); }
-
-/* ---------- Voucher tool ---------- */
-.tool-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 32px; }
-.voucher-preview { container-type: inline-size; position: sticky; top: calc(var(--header-h) + 16px); }
-.voucher-preview .voucher-card { transform-origin: top left; }
-.history-title { font-size: var(--step-2); margin-top: clamp(48px, 7vw, 80px); }
-.table-scroll { overflow-x: auto; margin: 16px 0 20px; }
-#history-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-#history-table th, #history-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--forest-line); white-space: nowrap; }
-#history-table th { color: var(--gold); font-weight: 500; }
-
-/* The printable card is drawn at a fixed size (A5 landscape, 840×592) and scaled for preview. */
-.voucher-card {
-  width: 840px;
-  height: 592px;
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  background: var(--forest);
-  color: var(--linen);
-  border-radius: 6px;
-  overflow: hidden;
-  font-family: var(--sans);
-}
-.vc-side { background: var(--forest-deep); border-right: 1px solid rgba(227, 189, 130, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; }
-.vc-logo { width: 170px; height: auto; }
-.vc-brand { font-family: var(--serif); font-size: 26px; color: var(--gold); margin-top: 18px; }
-.vc-city { font-size: 14px; color: var(--linen-soft); margin-top: 6px; }
-.vc-main { position: relative; padding: 44px 48px 36px; display: flex; flex-direction: column; }
-.vc-main::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(227, 189, 130, 0.45); border-radius: 4px; pointer-events: none; }
-.vc-kicker { font-size: 15px; color: var(--gold); letter-spacing: 0.02em; }
-.vc-service { font-family: var(--serif); font-size: 38px; line-height: 1.1; color: var(--linen); margin-top: 10px; font-variation-settings: "SOFT" 100; }
-.vc-time { font-size: 18px; color: var(--linen-soft); margin-top: 12px; display: flex; gap: 16px; }
-.vc-price { color: var(--gold); font-weight: 600; }
-.vc-person { font-size: 18px; margin-top: 8px; }
-.vc-person span { font-family: var(--serif); font-size: 22px; color: var(--gold); }
-.vc-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.vc-codes { display: grid; gap: 8px; font-size: 13px; color: var(--linen-soft); }
-.vc-codes strong { font-size: 18px; color: var(--linen); letter-spacing: 0.06em; font-weight: 600; }
-.vc-qr { width: 120px; height: 120px; background: #fff; padding: 6px; border-radius: 4px; image-rendering: pixelated; }
-.vc-foot { font-size: 13px; color: var(--linen-soft); margin-top: 14px; }
-
 /* ---------- Cookie banner ---------- */
 .cookie-banner {
   position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 300;
@@ -521,8 +446,7 @@ footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .hero .wrap, .about-grid, .contact-grid, .order-grid, .tool-grid { grid-template-columns: 1fr; }
-  .voucher-preview { position: static; }
+  .hero .wrap, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .hero-photo { order: -1; max-width: 460px; width: 100%; margin: 0 auto; aspect-ratio: 5 / 6; }
   .contacts-map iframe { min-height: 320px; }
 }
@@ -565,7 +489,6 @@ footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 @media (max-width: 560px) {
   .hero-photo { aspect-ratio: 1 / 1; max-width: 340px; border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; }
-  .field-row { grid-template-columns: 1fr; }
   .team { gap: 14px; }
   .person h3 { font-size: 1.125rem; }
   .hero-facts { grid-template-columns: 1fr; gap: 0; }

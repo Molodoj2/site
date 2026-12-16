@@ -2,7 +2,6 @@
 // Ціни та послуги редагуються в assets/data/services.json.
 
 const BOOKING_URL = 'https://twojmasazystagdynia.booksy.com/a/';
-const SALON_EMAIL = 'gdyniatwojmasazysta@gmail.com';
 
 document.addEventListener('DOMContentLoaded', async () => {
   initMenu();
@@ -10,12 +9,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   initScrollToTop();
   initCookieBanner();
 
-  const needsData = document.querySelector('[data-services], #voucher-order');
-  if (!needsData) return;
+  if (!document.querySelector('[data-services]')) return;
   const data = await loadServices();
   if (!data) return;
   renderServices(data);
-  initVoucherOrder(data);
 });
 
 // --- Дані ---
@@ -73,76 +70,6 @@ function renderServices(data) {
           <div class="services-grid">${items.map(s => serviceCard(s, discount)).join('')}</div>
         </section>`;
     }).join('');
-  });
-}
-
-// --- Замовлення ваучера на подарунок (prezent.html) ---
-function initVoucherOrder(data) {
-  const form = document.getElementById('voucher-order');
-  if (!form) return;
-
-  const serviceSel = form.elements.service;
-  const timeSel = form.elements.time;
-  const priceOut = document.getElementById('order-price');
-  const result = document.getElementById('order-result');
-  const discount = data.discount || 0;
-
-  serviceSel.innerHTML = data.categories.map(cat => `
-    <optgroup label="${escapeHtml(cat)}">
-      ${data.services.filter(s => s.category === cat).map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('')}
-    </optgroup>`).join('');
-
-  const preset = new URLSearchParams(location.search).get('usluga');
-  serviceSel.value = data.services.some(s => s.id === preset) ? preset : 'dla-dwojga';
-
-  const current = () => data.services.find(s => s.id === serviceSel.value);
-  const fillTimes = () => {
-    timeSel.innerHTML = current().prices.map((p, i) => `<option value="${i}">${escapeHtml(p.time)}</option>`).join('');
-    updatePrice();
-  };
-  const updatePrice = () => {
-    const p = current().prices[timeSel.value];
-    priceOut.textContent = formatPrice(finalPrice(p.price, discount));
-  };
-
-  serviceSel.addEventListener('change', fillTimes);
-  timeSel.addEventListener('change', updatePrice);
-  fillTimes();
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const s = current();
-    const p = s.prices[timeSel.value];
-    const f = form.elements;
-    const opt = (label, value) => (value.trim() ? `${label}: ${value.trim()}` : null);
-    const body = [
-      'Dzień dobry, chcę zamówić voucher podarunkowy.',
-      '',
-      `Usługa: ${s.name}`,
-      `Czas: ${p.time}`,
-      `Cena: ${formatPrice(finalPrice(p.price, discount))}`,
-      `Liczba voucherów: ${f.count.value}`,
-      opt('Dla kogo (imię na voucherze)', f.recipient.value),
-      '',
-      `Imię i nazwisko: ${f.name.value.trim()}`,
-      `Telefon: ${f.phone.value.trim()}`,
-      opt('E-mail', f.email.value),
-      opt('Wiadomość', f.message.value),
-    ].filter(l => l !== null).join('\n');
-    const subject = `Zamówienie vouchera: ${s.name} (${p.time})`;
-
-    result.hidden = false;
-    result.querySelector('pre').textContent = body;
-    window.location.href = `mailto:${SALON_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-
-  document.getElementById('order-copy')?.addEventListener('click', async () => {
-    const text = result.querySelector('pre').textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      document.getElementById('order-copy').textContent = 'Skopiowano';
-    } catch { /* clipboard недоступний — текст видно на сторінці */ }
   });
 }
 
