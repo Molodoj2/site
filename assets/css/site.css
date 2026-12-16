@@ -265,11 +265,14 @@ header {
 .review-card blockquote {
   margin: 12px 0 16px;
   font-family: var(--serif);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.45;
   font-variation-settings: "SOFT" 100;
 }
-.review-card figcaption { color: var(--linen-soft); font-size: 0.95rem; }
+.review-card figcaption { color: var(--linen-soft); font-size: 0.9rem; }
+.review-name { display: block; color: var(--linen); font-weight: 600; font-size: 0.95rem; }
+#reviews .section-head p { color: var(--linen-soft); }
+.rating-value { font-family: var(--serif); font-size: var(--step-2); color: var(--gold); margin-right: 4px; }
 
 /* ---------- Gallery ---------- */
 .gallery-container { position: relative; }

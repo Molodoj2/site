@@ -1,10 +1,11 @@
 {
-  "_info": "Ceny w zł. discount: 0 = brak promocji, 0.2 = -20% na wszystko. featured = pokazuj na stronie głównej.",
+  "_info": "Ceny w zł, zgodne z Booksy (stan na 16.12.2026). discount: 0 = brak promocji, 0.2 = -20% na wszystko. featured = wyróżnione.",
   "discount": 0,
   "categories": [
     "Masaże lecznicze i klasyczne",
     "Masaże relaksacyjne",
-    "Twarz, głowa i stopy",
+    "Masaż twarzy",
+    "Głowa i stopy",
     "Masaż z peelingiem",
     "Dla dwojga"
   ],
@@ -35,29 +36,8 @@
         {
           "time": "40min",
           "price": 120
-        },
-        {
-          "time": "1h",
-          "price": 150
         }
       ]
-    },
-    {
-      "id": "dla-dwojga",
-      "name": "Masaż dla dwojga",
-      "category": "Dla dwojga",
-      "description": "Masaż dla dwóch osób w tym samym czasie i pokoju. Dobry pomysł na randkę, prezent albo wspólny relaks.",
-      "prices": [
-        {
-          "time": "1h",
-          "price": 300
-        },
-        {
-          "time": "1h 30min",
-          "price": 400
-        }
-      ],
-      "featured": true
     },
     {
       "id": "klasyczny",
@@ -82,56 +62,8 @@
       "description": "Zadbaj o swoje plecy – zniweluj ból i napięcia, odzyskaj lekkość w ciele. Skoncentrowany relaks dla przeciążonych pleców. Doskonały po długim dniu pracy.",
       "prices": [
         {
-          "time": "1h",
-          "price": 150
-        },
-        {
-          "time": "1h 30min",
-          "price": 200
-        }
-      ]
-    },
-    {
-      "id": "stop",
-      "name": "Masaż stóp",
-      "category": "Twarz, głowa i stopy",
-      "description": "Odprężenie zaczyna się od stóp! Masaż, który przynosi ulgę całemu ciału.",
-      "prices": [
-        {
-          "time": "40min",
-          "price": 100
-        },
-        {
-          "time": "1h",
-          "price": 140
-        }
-      ]
-    },
-    {
-      "id": "klasyczny-z-twarza",
-      "name": "Masaż klasyczny z masażem twarzy",
-      "category": "Twarz, głowa i stopy",
-      "description": "Klasyczny masaż całego ciała połączony z relaksującym masażem twarzy. Redukuje napięcia mięśniowe i poprawia kondycję skóry.",
-      "prices": [
-        {
-          "time": "1h 30min",
-          "price": 200
-        }
-      ]
-    },
-    {
-      "id": "twarzy",
-      "name": "Masaż klasyczny twarzy",
-      "category": "Twarz, głowa i stopy",
-      "description": "Luksusowy zabieg, który wygładza, rozświetla i relaksuje. Twoja twarz Ci podziękuje!",
-      "prices": [
-        {
           "time": "40min",
           "price": 120
-        },
-        {
-          "time": "1h",
-          "price": 150
         }
       ]
     },
@@ -180,6 +112,30 @@
       ]
     },
     {
+      "id": "banka",
+      "name": "Masaż bańką chińską",
+      "category": "Masaże lecznicze i klasyczne",
+      "description": "Masaż przy użyciu specjalnych gumowych baniek. Działa intensywnie – pomaga na cellulit, bóle pleców i napięcia.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
+    },
+    {
+      "id": "relaksacyjny",
+      "name": "Masaż relaksacyjny całościowy",
+      "category": "Masaże relaksacyjne",
+      "description": "Poczuj głęboki spokój i odprężenie. Idealny, by oderwać się od stresu i napięć codziennego życia.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
+    },
+    {
       "id": "kamienie",
       "name": "Masaż gorącymi kamieniami",
       "category": "Masaże relaksacyjne",
@@ -196,18 +152,6 @@
       ]
     },
     {
-      "id": "glowy",
-      "name": "Masaż indyjski głowy",
-      "category": "Twarz, głowa i stopy",
-      "description": "Masaż skóry głowy, karku i ramion. Pomaga na stres, bóle głowy i napięcia. Działa też dobrze na włosy.",
-      "prices": [
-        {
-          "time": "30min",
-          "price": 90
-        }
-      ]
-    },
-    {
       "id": "lomi-lomi",
       "name": "Masaż relaksacyjny z elementami Lomi Lomi",
       "category": "Masaże relaksacyjne",
@@ -220,18 +164,6 @@
         {
           "time": "1h 30min",
           "price": 200
-        }
-      ]
-    },
-    {
-      "id": "banka",
-      "name": "Masaż bańką chińską",
-      "category": "Masaże lecznicze i klasyczne",
-      "description": "Masaż przy użyciu specjalnych gumowych baniek. Działa intensywnie – pomaga na cellulit, bóle pleców i napięcia.",
-      "prices": [
-        {
-          "time": "1h",
-          "price": 150
         }
       ]
     },
@@ -260,30 +192,6 @@
       ]
     },
     {
-      "id": "refleksologia",
-      "name": "Refleksologia stóp",
-      "category": "Twarz, głowa i stopy",
-      "description": "Specjalny masaż punktów na stopach, które wpływają na całe ciało. Relaksuje i pomaga w różnych dolegliwościach.",
-      "prices": [
-        {
-          "time": "30min",
-          "price": 90
-        }
-      ]
-    },
-    {
-      "id": "relaksacyjny",
-      "name": "Masaż relaksacyjny całościowy",
-      "category": "Masaże relaksacyjne",
-      "description": "Poczuj głęboki spokój i odprężenie. Idealny, by oderwać się od stresu i napięć codziennego życia.",
-      "prices": [
-        {
-          "time": "1h",
-          "price": 150
-        }
-      ]
-    },
-    {
       "id": "miod",
       "name": "Masaż miodem",
       "category": "Masaże relaksacyjne",
@@ -292,6 +200,18 @@
         {
           "time": "1h",
           "price": 150
+        }
+      ]
+    },
+    {
+      "id": "bambusy",
+      "name": "Masaż bambusami",
+      "category": "Masaże relaksacyjne",
+      "description": "Podgrzane pałeczki bambusowe łączą głęboki relaks z intensywnym działaniem na mięśnie. Rozluźniają napięcia, poprawiają krążenie i drenaż limfatyczny, wygładzają i ujędrniają skórę. Dobry wybór przy napięciu w plecach, nogach lub karku.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 230
         }
       ]
     },
@@ -308,23 +228,131 @@
         {
           "time": "1h 30min",
           "price": 200
-        },
-        {
-          "time": "2h",
-          "price": 300
         }
       ],
       "featured": true
     },
     {
-      "id": "bambusy",
-      "name": "Masaż bambusami",
-      "category": "Masaże relaksacyjne",
-      "description": "Podgrzane pałeczki bambusowe łączą głęboki relaks z intensywnym działaniem na mięśnie. Rozluźniają napięcia, poprawiają krążenie i drenaż limfatyczny, wygładzają i ujędrniają skórę. Dobry wybór przy napięciu w plecach, nogach lub karku.",
+      "id": "twarz-klasyczny",
+      "name": "Masaż twarzy klasyczny",
+      "category": "Masaż twarzy",
+      "description": "Pobudza krążenie krwi i rozluźnia mięśnie twarzy. Regularnie wykonywany wygładza zmarszczki mimiczne, ujędrnia skórę i poprawia jej koloryt.",
       "prices": [
         {
+          "time": "40min",
+          "price": 150
+        },
+        {
           "time": "1h",
-          "price": 230
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "twarz-kobido",
+      "name": "Masaż twarzy z elementami Kobido",
+      "category": "Masaż twarzy",
+      "description": "Japoński masaż liftingujący, który działa na głębokie struktury mięśniowe. Podnosi owal twarzy, ujędrnia skórę, usuwa napięcia i poprawia przepływ limfy, zmniejszając opuchliznę.",
+      "prices": [
+        {
+          "time": "40min",
+          "price": 150
+        },
+        {
+          "time": "1h",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "lifting-kobido",
+      "name": "Masaż liftingujący z elementami Kobido",
+      "category": "Masaż twarzy",
+      "description": "Połączenie japońskiej tradycji z głębokim relaksem – łagodniejszy niż pełny rytuał Kobido. Poprawia owal twarzy, redukuje napięcie i stres, przywraca skórze blask. Dostosowany do skóry wrażliwej.",
+      "prices": [
+        {
+          "time": "40min",
+          "price": 150
+        },
+        {
+          "time": "1h",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "twarz-gua-sha",
+      "name": "Masaż twarzy z elementami Gua Sha",
+      "category": "Masaż twarzy",
+      "description": "Masaż manualny połączony z drenażem płytką z różowego kwarcu. Zmniejsza opuchliznę, modeluje kości policzkowe i niweluje cienie pod oczami.",
+      "prices": [
+        {
+          "time": "40min",
+          "price": 150
+        },
+        {
+          "time": "1h",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "twarz-drenaz",
+      "name": "Masaż twarzy z elementami drenażu limfatycznego",
+      "category": "Masaż twarzy",
+      "description": "Delikatny masaż, który pomaga odprowadzić nadmiar limfy. Dobry przy skłonności do opuchlizny, cieniach pod oczami i zmęczonej cerze.",
+      "prices": [
+        {
+          "time": "40min",
+          "price": 150
+        }
+      ]
+    },
+    {
+      "id": "klasyczny-z-twarza",
+      "name": "Masaż klasyczny z masażem twarzy",
+      "category": "Masaż twarzy",
+      "description": "Klasyczny masaż całego ciała połączony z relaksującym masażem twarzy. Redukuje napięcia mięśniowe i poprawia kondycję skóry.",
+      "prices": [
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "glowy",
+      "name": "Masaż indyjski głowy",
+      "category": "Głowa i stopy",
+      "description": "Masaż skóry głowy, karku i ramion. Pomaga na stres, bóle głowy i napięcia. Działa też dobrze na włosy.",
+      "prices": [
+        {
+          "time": "30min",
+          "price": 90
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "name": "Masaż stóp",
+      "category": "Głowa i stopy",
+      "description": "Odprężenie zaczyna się od stóp! Masaż, który przynosi ulgę całemu ciału.",
+      "prices": [
+        {
+          "time": "40min",
+          "price": 140
+        }
+      ]
+    },
+    {
+      "id": "refleksologia",
+      "name": "Refleksologia stóp",
+      "category": "Głowa i stopy",
+      "description": "Specjalny masaż punktów na stopach, które wpływają na całe ciało. Relaksuje i pomaga w różnych dolegliwościach.",
+      "prices": [
+        {
+          "time": "40min",
+          "price": 140
         }
       ]
     },
@@ -336,7 +364,7 @@
       "prices": [
         {
           "time": "1h 15min",
-          "price": 170
+          "price": 180
         }
       ]
     },
@@ -348,7 +376,7 @@
       "prices": [
         {
           "time": "1h 15min",
-          "price": 170
+          "price": 180
         }
       ]
     },
@@ -360,9 +388,26 @@
       "prices": [
         {
           "time": "1h 15min",
-          "price": 170
+          "price": 180
         }
       ]
+    },
+    {
+      "id": "dla-dwojga",
+      "name": "Masaż dla dwojga",
+      "category": "Dla dwojga",
+      "description": "Masaż dla dwóch osób w tym samym czasie i pokoju. Dobry pomysł na randkę, prezent albo wspólny relaks.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 300
+        },
+        {
+          "time": "1h 30min",
+          "price": 400
+        }
+      ],
+      "featured": true
     }
   ]
 }
