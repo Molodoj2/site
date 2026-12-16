@@ -255,21 +255,40 @@ header {
 .actions { color: var(--ink-soft); }
 
 /* ---------- Reviews ---------- */
+.reviews-side { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: clamp(28px, 4vw, 56px);
+  display: flex;
+  gap: clamp(20px, 3vw, 32px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
 }
-.review-card { margin: 0; }
+.reviews-grid::-webkit-scrollbar { height: 6px; }
+.reviews-grid::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; }
+.review-card blockquote.clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.read-more { color: var(--gold); font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; margin: -6px 0 14px; padding: 4px 0; }
+.review-card {
+  align-self: flex-start;
+  flex: 0 0 clamp(260px, 30%, 360px);
+  margin: 0;
+  scroll-snap-align: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--forest-line);
+}
 .review-card .stars { color: var(--gold); letter-spacing: 3px; font-size: 0.95rem; }
 .review-card blockquote {
   margin: 12px 0 16px;
   font-family: var(--serif);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.45;
   font-variation-settings: "SOFT" 100;
 }
-.review-card figcaption { color: var(--linen-soft); font-size: 0.95rem; }
+.review-card figcaption { color: var(--linen-soft); font-size: 0.9rem; }
+.review-name { display: block; color: var(--linen); font-weight: 600; font-size: 0.95rem; }
+#reviews .section-head p { color: var(--linen-soft); }
+.rating-value { font-family: var(--serif); font-size: var(--step-2); color: var(--gold); margin-right: 4px; }
 
 /* ---------- Gallery ---------- */
 .gallery-container { position: relative; }
@@ -497,6 +516,7 @@ footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .contact-list { grid-template-columns: 1fr; gap: 0; }
   .contact-list dd + dt { margin-top: 12px; }
   .gallery-item { flex-basis: 78vw; }
+  .review-card { flex-basis: 82vw; }
   .gallery-nav { display: none; }
 }
 

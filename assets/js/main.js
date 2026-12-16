@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   initMenu();
   initGallery();
   initScrollToTop();
+  initScrollers();
+  initReviewClamp();
   initCookieBanner();
 
   if (!document.querySelector('[data-services]')) return;
@@ -156,6 +158,38 @@ function initGallery() {
   lightbox.addEventListener('touchend', e => {
     const diff = e.changedTouches[0].clientX - startX;
     if (Math.abs(diff) > 50) showImage(currentIndex + (diff > 0 ? -1 : 1));
+  });
+}
+
+// --- Стрілки для горизонтальних стрічок (data-scroll="селектор", data-dir="1|-1") ---
+function initScrollers() {
+  document.querySelectorAll('[data-scroll]').forEach(btn => {
+    const track = document.querySelector(btn.dataset.scroll);
+    if (!track) return;
+    btn.addEventListener('click', () => {
+      const item = track.firstElementChild;
+      const step = item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+      track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+    });
+  });
+}
+
+// --- Довгі відгуки: 6 рядків + "Czytaj całość" ---
+function initReviewClamp() {
+  document.querySelectorAll('.review-card blockquote').forEach(q => {
+    q.classList.add('clamped');
+    if (q.scrollHeight <= q.clientHeight + 2) { q.classList.remove('clamped'); return; }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'read-more';
+    btn.textContent = 'Czytaj całość';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', () => {
+      const open = q.classList.toggle('clamped') === false;
+      btn.textContent = open ? 'Zwiń' : 'Czytaj całość';
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    q.after(btn);
   });
 }
 
