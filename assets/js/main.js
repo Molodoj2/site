@@ -4,17 +4,15 @@
 const BOOKING_URL = 'https://twojmasazystagdynia.booksy.com/a/';
 
 document.addEventListener('DOMContentLoaded', async () => {
-  initMenu();
-  initGallery();
-  initScrollToTop();
-  initScrollers();
-  initReviewClamp();
-  initCookieBanner();
+  // Кожна частина окремо: помилка в одній не зупиняє інші.
+  [initMenu, initGallery, initScrollToTop, initScrollers, initReviewClamp, initCookieBanner, initPrerenderedFilters]
+    .forEach(fn => { try { fn(); } catch (e) { console.error(fn.name, e); } });
 
-  if (!document.querySelector('[data-services]')) return;
+  // Прайс зазвичай уже є в HTML (data-rendered). Якщо ні — завантажуємо з JSON.
+  const empty = [...document.querySelectorAll('[data-services]:not([data-rendered])')];
+  if (!empty.length) return;
   const data = await loadServices();
-  if (!data) return;
-  renderServices(data);
+  if (data) renderServices(data);
 });
 
 // --- Дані ---
@@ -59,7 +57,7 @@ function serviceCard(service, discount, level) {
 // data-heading="3" — рівень заголовка категорії (послуга на рівень нижче); data-filter — кнопки категорій.
 function renderServices(data) {
   const discount = data.discount || 0;
-  document.querySelectorAll('[data-services]').forEach(el => {
+  document.querySelectorAll('[data-services]:not([data-rendered])').forEach(el => {
     const level = Number(el.dataset.heading) || 2;
     if (el.dataset.services === 'featured') {
       el.innerHTML = data.services.filter(s => s.featured).map(s => serviceCard(s, discount, level)).join('');
@@ -79,12 +77,20 @@ function renderServices(data) {
         <div class="services-grid">${data.services.filter(s => s.category === cat).map(s => serviceCard(s, discount, level + 1)).join('')}</div>
       </section>`).join('');
 
-    el.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
-      const cat = chip.dataset.cat;
-      el.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-      el.querySelectorAll('.price-category').forEach(sec => { sec.hidden = Boolean(cat) && sec.dataset.category !== cat; });
-    }));
+    bindFilter(el);
   });
+}
+
+function bindFilter(el) {
+  el.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+    const cat = chip.dataset.cat;
+    el.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    el.querySelectorAll('.price-category').forEach(sec => { sec.hidden = Boolean(cat) && sec.dataset.category !== cat; });
+  }));
+}
+
+function initPrerenderedFilters() {
+  document.querySelectorAll('[data-services][data-rendered]').forEach(bindFilter);
 }
 
 // --- Галерея ---
