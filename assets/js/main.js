@@ -1,111 +1,76 @@
-// --- Константи ---
-const DISCOUNT_ACTIVE = false; // <-- ставиш true або false
-const DISCOUNT = DISCOUNT_ACTIVE ? 0.2 : 0;
+// Twój Masażysta — спільний скрипт для всіх сторінок.
+// Ціни та послуги редагуються в assets/data/services.json.
 
-const prices = {
-  "masaz-normal-price": [{ time: "1h", price: 150 }, { time: "1h 30min", price: 200 }],
-  "masaz-price-40min": [{ time: "40min", price: 120 }, { time: "1h", price: 150 }],
-  "masaz-dla-dwojga": [{ time: "1h", price: 300 }, { time: "1h 30min", price: 400 }],
-  "masaz-stop": [{ time: "40min", price: 100 }, { time: "1h", price: 140 }],
-  "masaz-twarzy": [{ time: "1h 30min", price: 200 }],
-  "masaz-price-1h": [{ time: "1h", price: 150 }],
-  "masaz-glowy": [{ time: "30min", price: 90 }],
-  "masaz-stop-40min": [{ time: "30min", price: 90 }],
-  "TAILORED": [{ time: "1h", price: 150 }, { time: "1h 30min", price: 200 }, { time: "2h", price: 300 }],
-  "bambusami": [{ time: "1h", price: 230 }],
-  "masaż relaksacyjny +": [{ time: "1h 15min", price: 170 }],
-};
+const BOOKING_URL = 'https://twojmasazystagdynia.booksy.com/a/';
 
-const actions = {
-  "actions": "🎉 Pakiety i promocje – zapytaj telefonicznie 519 384 960"
-};
-
-// --- Ініціалізація ---
 document.addEventListener('DOMContentLoaded', async () => {
-  await loadServices();
-  initPrices();
-  initGallery();
-  initHeaderScroll();
-  initSmoothScroll();
-  initScrollAnimations();
-  initSlider();
   initMenu();
+  initGallery();
+  initScrollToTop();
+  initCookieBanner();
+
+  if (!document.querySelector('[data-services]')) return;
+  const data = await loadServices();
+  if (!data) return;
+  renderServices(data);
 });
 
-// --- Завантаження та рендерування сервісів з JSON ---
+// --- Дані ---
 async function loadServices() {
   try {
     const response = await fetch('assets/data/services.json');
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data = await response.json();
-    const grid = document.getElementById('services-grid');
-    
-    if (!grid) {
-      console.warn('Grid контейнер не знайдено');
-      return;
-    }
-    
-    grid.innerHTML = data.services.map(service => {
-      const classList = `service ${service.clickable ? 'clickable' : ''}`;
-      return `
-        <div class="${classList}" data-service="${service.id}">
-          <h3>${service.name}</h3>
-          <p>${service.description}</p>
-          <div class="price-list"></div>
-        </div>
-      `;
-    }).join('');
-    
-    // Ініціалізуємо клік-обробник після рендерування
-    initServiceClicks();
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
   } catch (error) {
-    console.error('Помилка завантаження сервісів:', error);
+    console.error('Nie udało się wczytać cennika:', error);
+    document.querySelectorAll('[data-services]').forEach(el => {
+      el.innerHTML = `<p class="load-error">Nie udało się wczytać cennika. Zadzwoń: <a href="tel:+48519384960">519 384 960</a>.</p>`;
+    });
+    return null;
   }
 }
 
-// --- Обробка кліків на сервіси ---
-function initServiceClicks() {
-  const bookingUrl = 'https://twojmasazystagdynia.booksy.com/a/';
-  const clickableServices = document.querySelectorAll('.service.clickable');
-  
-  clickableServices.forEach(service => {
-    service.addEventListener('click', () => {
-      window.open(bookingUrl, '_blank');
-    });
-  });
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formatPrice = value => `${Number.isInteger(value) ? value : value.toFixed(2).replace('.', ',')} zł`;
+const finalPrice = (price, discount) => Math.round(price * (1 - (discount || 0)) * 100) / 100;
+
+function priceRows(service, discount) {
+  return service.prices.map(({ time, price }) => `
+    <div class="price-item">
+      <span class="time">${escapeHtml(time)}</span>
+      <span class="leader" aria-hidden="true"></span>
+      ${discount ? `<span class="old-price">${formatPrice(price)}</span>` : ''}
+      <span class="price">${formatPrice(finalPrice(price, discount))}</span>
+    </div>`).join('');
 }
 
-// --- Ціни ---
-function initPrices() {
-  document.querySelectorAll(".service").forEach(service => {
-    const key = service.dataset.service;
-    const list = service.querySelector(".price-list");
-    const actionText = actions.actions;
+function serviceCard(service, discount) {
+  return `
+    <article class="service">
+      <h3><a class="service-link" href="${BOOKING_URL}" target="_blank" rel="noopener">${escapeHtml(service.name)}</a></h3>
+      <p>${escapeHtml(service.description)}</p>
+      <div class="price-list">${priceRows(service, discount)}</div>
+    </article>`;
+}
 
-    if (actionText && !service.querySelector('.actions')) {
-      const actionEl = document.createElement('div');
-      actionEl.className = 'actions';
-      actionEl.textContent = actionText;
-      service.appendChild(actionEl);
+// data-services="featured" — головна; data-services="all" — повний прайс за категоріями
+function renderServices(data) {
+  const discount = data.discount || 0;
+  document.querySelectorAll('[data-services]').forEach(el => {
+    if (el.dataset.services === 'featured') {
+      el.innerHTML = data.services.filter(s => s.featured).map(s => serviceCard(s, discount)).join('');
+      return;
     }
-
-    const items = prices[key];
-    if (!items || !list) return;
-
-    list.innerHTML = items.map(({ time, price }) => {
-      const discounted = price * (1 - DISCOUNT);
-
+    el.innerHTML = data.categories.map(cat => {
+      const items = data.services.filter(s => s.category === cat);
+      if (!items.length) return '';
       return `
-        <div class="price-item">
-          ${DISCOUNT_ACTIVE ? `<span class="old-price">${price.toFixed(2)} zł</span>` : ""}
-          <span class="${DISCOUNT_ACTIVE ? 'new-price' : 'price'}">
-            ${discounted.toFixed(2)} zł
-          </span>
-          <span class="time">${time}</span>
-        </div>
-      `;
-    }).join("");
-      });
+        <section class="price-category" aria-label="${escapeHtml(cat)}">
+          <h2 class="cat-title">${escapeHtml(cat)}</h2>
+          <div class="services-grid">${items.map(s => serviceCard(s, discount)).join('')}</div>
+        </section>`;
+    }).join('');
+  });
 }
 
 // --- Галерея ---
@@ -119,8 +84,6 @@ function initGallery() {
   const nextBtn = document.querySelector('.lightbox-next');
   const currentSpan = document.getElementById('current-image');
   const totalSpan = document.getElementById('total-images');
-  const scrollLeftBtn = document.querySelector('.scroll-left');
-  const scrollRightBtn = document.querySelector('.scroll-right');
 
   if (!galleryScroll || !galleryItems.length || !lightbox) return;
 
@@ -128,154 +91,60 @@ function initGallery() {
     const img = i.querySelector('img');
     return img?.dataset.full || img?.src;
   }).filter(Boolean);
-  if (!images.length) return;
 
   let currentIndex = 0;
-  const scrollBy = 425;
   if (totalSpan) totalSpan.textContent = images.length;
 
   const showImage = i => {
     currentIndex = (i + images.length) % images.length;
-    if (lightboxImg) lightboxImg.src = images[currentIndex];
+    lightboxImg.src = images[currentIndex];
     if (currentSpan) currentSpan.textContent = currentIndex + 1;
   };
-
-  const toggleLightbox = (show, i = 0) => {
-    if (!lightbox) return;
-    if (show) {
-      showImage(i);
-      lightbox.classList.add('visible');
-      document.body.style.overflow = 'hidden';
-    } else {
-      lightbox.classList.add('closing');
-      setTimeout(() => {
-        lightbox.classList.remove('visible', 'closing');
-        document.body.style.overflow = '';
-      }, 250);
-    }
+  const open = i => {
+    showImage(i);
+    lightbox.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  };
+  const close = () => {
+    lightbox.classList.remove('visible');
+    document.body.style.overflow = '';
+    galleryItems[currentIndex]?.focus();
   };
 
-  galleryItems.forEach((item, i) => item.addEventListener('click', () => toggleLightbox(true, i)));
-  closeBtn?.addEventListener('click', () => toggleLightbox(false));
-  prevBtn?.addEventListener('click', () => showImage(currentIndex - 1));
-  nextBtn?.addEventListener('click', () => showImage(currentIndex + 1));
-  scrollLeftBtn?.addEventListener('click', () => galleryScroll.scrollBy({ left: -scrollBy, behavior: 'smooth' }));
-  scrollRightBtn?.addEventListener('click', () => galleryScroll.scrollBy({ left: scrollBy, behavior: 'smooth' }));
+  galleryItems.forEach((item, i) => {
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.addEventListener('click', () => open(i));
+    item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+
+  const activate = (el, fn) => {
+    el?.addEventListener('click', fn);
+    el?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+  };
+  activate(closeBtn, close);
+  activate(prevBtn, () => showImage(currentIndex - 1));
+  activate(nextBtn, () => showImage(currentIndex + 1));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) close(); });
+
+  const step = () => (galleryItems[0].getBoundingClientRect().width + 14) * 2;
+  document.getElementById('scroll-left')?.addEventListener('click', () => galleryScroll.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('scroll-right')?.addEventListener('click', () => galleryScroll.scrollBy({ left: step(), behavior: 'smooth' }));
 
   document.addEventListener('keydown', e => {
     if (!lightbox.classList.contains('visible')) return;
-    if (e.key === 'Escape') toggleLightbox(false);
+    if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
     if (e.key === 'ArrowRight') showImage(currentIndex + 1);
   });
 
   let startX = 0;
-  lightbox.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  lightbox.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
   lightbox.addEventListener('touchend', e => {
     const diff = e.changedTouches[0].clientX - startX;
-    if (Math.abs(diff) > 50) diff > 0 ? showImage(currentIndex - 1) : showImage(currentIndex + 1);
+    if (Math.abs(diff) > 50) showImage(currentIndex + (diff > 0 ? -1 : 1));
   });
-}
-
-// --- Хедер ---
-function initHeaderScroll() {
-  const header = document.querySelector('header');
-  if (!header) return;
-
-  let lastScroll = 0;
-  header.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
-
-  window.addEventListener('scroll', () => {
-    const y = window.pageYOffset;
-    header.style.transform = y > lastScroll && y > 100 ? 'translateY(-100%)' : 'translateY(0)';
-    header.style.boxShadow = y > 0 ? '0 4px 20px rgba(0,0,0,0.4)' : 'none';
-    lastScroll = y;
-  });
-}
-
-// --- Плавний скрол ---
-function initSmoothScroll() {
-  document.querySelectorAll('nav button[onclick*="#"], .logo[onclick*="#"]').forEach(el => {
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      const match = el.getAttribute('onclick')?.match(/#([\w-]+)/);
-      const target = match && document.getElementById(match[1]);
-      if (!target) return;
-
-      window.scrollTo({
-        top: target.getBoundingClientRect().top + window.scrollY - 80,
-        behavior: 'smooth'
-      });
-    });
-  });
-}
-
-// --- Анімації ---
-function initScrollAnimations() {
-  const elements = document.querySelectorAll('.service, .person, .gallery-item');
-  if (!elements.length) return;
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  elements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
-}
-
-// --- Слайдер ---
-function initSlider() {
-  const slides = document.getElementById('slides');
-  const slidesArray = [...document.querySelectorAll('.slide')];
-  const prevBtn = document.getElementById('prev');
-  const nextBtn = document.getElementById('next');
-  const dotsContainer = document.getElementById('dots');
-
-  if (!slides || !slidesArray.length || !dotsContainer) return;
-
-  let current = 0;
-  const total = slidesArray.length;
-
-  dotsContainer.innerHTML = slidesArray.map((_, i) => `<div class="dot${i === 0 ? ' active' : ''}"></div>`).join("");
-  const dots = [...dotsContainer.children];
-
-  const update = () => {
-    slides.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
-  };
-
-  const next = () => { current = (current + 1) % total; update(); };
-  const prev = () => { current = (current - 1 + total) % total; update(); };
-  const goTo = i => { current = i; update(); };
-
-  prevBtn?.addEventListener('click', prev);
-  nextBtn?.addEventListener('click', next);
-  dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
-
-  document.addEventListener('keydown', e => {
-    if (document.getElementById('lightbox')?.classList.contains('visible')) return;
-    if (e.key === 'ArrowLeft') prev();
-    if (e.key === 'ArrowRight') next();
-  });
-
-  let startX = 0;
-  slides.addEventListener('touchstart', e => startX = e.touches[0].clientX);
-  slides.addEventListener('touchend', e => {
-    const diff = e.changedTouches[0].clientX - startX;
-    if (Math.abs(diff) > 50) diff > 0 ? prev() : next();
-  });
-
-  setInterval(next, 5000);
 }
 
 // --- Меню ---
@@ -284,51 +153,56 @@ function initMenu() {
   const menu = document.getElementById('menu');
   if (!hamburger || !menu) return;
 
-  const toggleMenu = () => {
-    hamburger.classList.toggle('active');
-    menu.classList.toggle('active');
+  const setOpen = open => {
+    hamburger.classList.toggle('active', open);
+    menu.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
   };
 
-  const closeMenu = () => {
-    hamburger.classList.remove('active');
-    menu.classList.remove('active');
-  };
-
-  hamburger.addEventListener('click', toggleMenu);
-  menu.querySelectorAll('button').forEach(btn => btn.addEventListener('click', closeMenu));
-
+  hamburger.addEventListener('click', () => setOpen(!menu.classList.contains('active')));
+  menu.querySelectorAll('a').forEach(el => el.addEventListener('click', () => setOpen(false)));
   document.addEventListener('click', e => {
-    if (!hamburger.contains(e.target) && !menu.contains(e.target)) closeMenu();
+    if (!hamburger.contains(e.target) && !menu.contains(e.target)) setOpen(false);
   });
 }
 
-function navigateTo(hash) {
-  location.href = hash;
-  const menu = document.getElementById('menu');
-  const hamburger = document.getElementById('hamburger');
-  if (menu && hamburger) {
-    menu.classList.remove('active');
-    hamburger.classList.remove('active');
-  }
-}
-// --- Додати кнопку "Вгору" ---
+// --- Кнопка "Вгору" ---
 function initScrollToTop() {
   const btn = document.createElement('button');
   btn.id = 'scroll-to-top';
   btn.textContent = '↑';
+  btn.setAttribute('aria-label', 'Przewiń do góry');
   document.body.appendChild(btn);
 
-  // Показ кнопки після прокрутки
   window.addEventListener('scroll', () => {
-    btn.classList.toggle('visible', window.pageYOffset > 300);
-  });
-
-  // Плавний скрол вгору
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+    btn.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initScrollToTop();
-});
+// --- Згода на cookies (Google Analytics, Consent Mode v2) ---
+function initCookieBanner() {
+  let stored = null;
+  try { stored = localStorage.getItem('cookie-consent'); } catch { /* приватний режим */ }
+  if (stored) return;
+
+  const banner = document.createElement('div');
+  banner.className = 'cookie-banner';
+  banner.setAttribute('role', 'region');
+  banner.setAttribute('aria-label', 'Pliki cookie');
+  banner.innerHTML = `
+    <p>Używamy plików cookie Google Analytics, żeby wiedzieć, ile osób odwiedza stronę. Włączymy je tylko za Twoją zgodą. <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
+    <div class="cookie-actions">
+      <button class="btn btn--line" data-consent="denied">Odrzuć</button>
+      <button class="btn btn--gold" data-consent="granted">Akceptuję</button>
+    </div>`;
+  document.body.appendChild(banner);
+
+  banner.addEventListener('click', e => {
+    const choice = e.target.closest('[data-consent]')?.dataset.consent;
+    if (!choice) return;
+    try { localStorage.setItem('cookie-consent', choice); } catch { /* ignore */ }
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: choice });
+    banner.remove();
+  });
+}
