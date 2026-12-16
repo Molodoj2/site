@@ -255,12 +255,8 @@ header {
 .actions { color: var(--ink-soft); }
 
 /* ---------- Reviews ---------- */
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: clamp(28px, 4vw, 56px);
-}
-.review-card { margin: 0; }
+.reviews-grid { columns: 3 260px; column-gap: clamp(28px, 4vw, 56px); }
+.review-card { margin: 0 0 clamp(28px, 4vw, 44px); break-inside: avoid; padding-top: 20px; border-top: 1px solid var(--forest-line); }
 .review-card .stars { color: var(--gold); letter-spacing: 3px; font-size: 0.95rem; }
 .review-card blockquote {
   margin: 12px 0 16px;
