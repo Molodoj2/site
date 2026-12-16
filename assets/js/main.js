@@ -44,32 +44,44 @@ function priceRows(service, discount) {
     </div>`).join('');
 }
 
-function serviceCard(service, discount) {
+function serviceCard(service, discount, level) {
   return `
-    <article class="service">
-      <h3><a class="service-link" href="${BOOKING_URL}" target="_blank" rel="noopener">${escapeHtml(service.name)}</a></h3>
+    <article class="service" data-category="${escapeHtml(service.category)}">
+      <h${level} class="service-name"><a class="service-link" href="${BOOKING_URL}" target="_blank" rel="noopener">${escapeHtml(service.name)}</a></h${level}>
       <p>${escapeHtml(service.description)}</p>
       <div class="price-list">${priceRows(service, discount)}</div>
     </article>`;
 }
 
-// data-services="featured" — головна; data-services="all" — повний прайс за категоріями
+// data-services="featured" — лише вибрані; data-services="all" — усі послуги за категоріями.
+// data-heading="3" — рівень заголовка категорії (послуга на рівень нижче); data-filter — кнопки категорій.
 function renderServices(data) {
   const discount = data.discount || 0;
   document.querySelectorAll('[data-services]').forEach(el => {
+    const level = Number(el.dataset.heading) || 2;
     if (el.dataset.services === 'featured') {
-      el.innerHTML = data.services.filter(s => s.featured).map(s => serviceCard(s, discount)).join('');
+      el.innerHTML = data.services.filter(s => s.featured).map(s => serviceCard(s, discount, level)).join('');
       return;
     }
-    el.innerHTML = data.categories.map(cat => {
-      const items = data.services.filter(s => s.category === cat);
-      if (!items.length) return '';
-      return `
-        <section class="price-category" aria-label="${escapeHtml(cat)}">
-          <h2 class="cat-title">${escapeHtml(cat)}</h2>
-          <div class="services-grid">${items.map(s => serviceCard(s, discount)).join('')}</div>
-        </section>`;
-    }).join('');
+
+    const cats = data.categories.filter(cat => data.services.some(s => s.category === cat));
+    const filter = 'filter' in el.dataset ? `
+      <div class="cat-filter" role="group" aria-label="Kategorie zabiegów">
+        <button type="button" class="chip" aria-pressed="true" data-cat="">Wszystkie (${data.services.length})</button>
+        ${cats.map(cat => `<button type="button" class="chip" aria-pressed="false" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join('')}
+      </div>` : '';
+
+    el.innerHTML = filter + cats.map(cat => `
+      <section class="price-category" data-category="${escapeHtml(cat)}" aria-label="${escapeHtml(cat)}">
+        <h${level} class="cat-title">${escapeHtml(cat)}</h${level}>
+        <div class="services-grid">${data.services.filter(s => s.category === cat).map(s => serviceCard(s, discount, level + 1)).join('')}</div>
+      </section>`).join('');
+
+    el.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+      const cat = chip.dataset.cat;
+      el.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      el.querySelectorAll('.price-category').forEach(sec => { sec.hidden = Boolean(cat) && sec.dataset.category !== cat; });
+    }));
   });
 }
 
