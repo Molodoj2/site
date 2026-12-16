@@ -1,160 +1,368 @@
 {
+  "_info": "Ceny w zł. discount: 0 = brak promocji, 0.2 = -20% na wszystko. featured = pokazuj na stronie głównej.",
+  "discount": 0,
+  "categories": [
+    "Masaże lecznicze i klasyczne",
+    "Masaże relaksacyjne",
+    "Twarz, głowa i stopy",
+    "Masaż z peelingiem",
+    "Dla dwojga"
+  ],
   "services": [
     {
-      "id": "masaz-normal-price",
-      "name": "Masaż Klasyczny",
-      "description": "Tradycyjny masaż całego ciała, łagodzący napięcia i ulepszający krążenie krwi.",
-      "clickable": false
-    },
-    {
-      "id": "masaz-normal-price",
+      "id": "leczniczy",
       "name": "Masaż leczniczy",
-      "description": "To specjalny masaż, który pomaga, gdy coś boli - np. plecy, szyja albo ramiona. Masażysta uciska i rozciera napięte miejsca, żeby ból minął i ciało poczuło się lepiej. Działa jak lekarstwo - ale przez dotyk.",
-      "clickable": true
+      "category": "Masaże lecznicze i klasyczne",
+      "description": "Pomaga, gdy coś boli – plecy, szyja albo ramiona. Masażysta uciska i rozciera napięte miejsca, żeby ból minął, a ciało poczuło się lepiej.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ],
+      "featured": true
     },
     {
-      "id": "masaz-price-40min",
+      "id": "leczniczy-plecow",
       "name": "Masaż leczniczy pleców",
+      "category": "Masaże lecznicze i klasyczne",
       "description": "Ten masaż jest tylko na plecy – kiedy są zmęczone, obolałe albo sztywne. Pomaga rozluźnić mięśnie, żeby było łatwiej się ruszać i nie bolało, np. po pracy przy biurku albo stresie.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "40min",
+          "price": 120
+        },
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-dla-dwojga",
+      "id": "dla-dwojga",
       "name": "Masaż dla dwojga",
-      "description": "Masaż dla dwóch osób w tym samym czasie i pokoju. Idealny na randkę, prezent albo wspólny relaks.",
-      "clickable": true
+      "category": "Dla dwojga",
+      "description": "Masaż dla dwóch osób w tym samym czasie i pokoju. Dobry pomysł na randkę, prezent albo wspólny relaks.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 300
+        },
+        {
+          "time": "1h 30min",
+          "price": 400
+        }
+      ],
+      "featured": true
     },
     {
-      "id": "masaz-normal-price",
+      "id": "klasyczny",
       "name": "Masaż klasyczny całościowy",
+      "category": "Masaże lecznicze i klasyczne",
       "description": "Zbalansowana regeneracja dla całego ciała. Łączy relaks i działanie lecznicze – klasyka, która nigdy nie zawodzi.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-normal-price",
+      "id": "klasyczny-plecow",
       "name": "Masaż klasyczny pleców",
+      "category": "Masaże lecznicze i klasyczne",
       "description": "Zadbaj o swoje plecy – zniweluj ból i napięcia, odzyskaj lekkość w ciele. Skoncentrowany relaks dla przeciążonych pleców. Doskonały po długim dniu pracy.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-stop",
+      "id": "stop",
       "name": "Masaż stóp",
+      "category": "Twarz, głowa i stopy",
       "description": "Odprężenie zaczyna się od stóp! Masaż, który przynosi ulgę całemu ciału.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "40min",
+          "price": 100
+        },
+        {
+          "time": "1h",
+          "price": 140
+        }
+      ]
     },
     {
-      "id": "masaz-twarzy",
+      "id": "klasyczny-z-twarza",
       "name": "Masaż klasyczny z masażem twarzy",
-      "description": "Kompleksowy zabieg łączący klasyczny masaż całego ciała z relaksującym masażem twarzy. Doskonały wybór dla osób szukających odprężenia, redukcji napięć mięśniowych oraz poprawy kondycji skóry. Ciało odpoczywa – twarz promienieje. 🌿✨",
-      "clickable": true
+      "category": "Twarz, głowa i stopy",
+      "description": "Klasyczny masaż całego ciała połączony z relaksującym masażem twarzy. Redukuje napięcia mięśniowe i poprawia kondycję skóry.",
+      "prices": [
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-price-40min",
+      "id": "twarzy",
       "name": "Masaż klasyczny twarzy",
+      "category": "Twarz, głowa i stopy",
       "description": "Luksusowy zabieg, który wygładza, rozświetla i relaksuje. Twoja twarz Ci podziękuje!",
-      "clickable": true
+      "prices": [
+        {
+          "time": "40min",
+          "price": 120
+        },
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-normal-price",
+      "id": "drenaz",
       "name": "Drenaż limfatyczny całe ciało",
+      "category": "Masaże lecznicze i klasyczne",
       "description": "Usuń toksyny, zlikwiduj obrzęki, poczuj się lekko i świeżo!",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-price-1h",
+      "id": "sportowy",
       "name": "Masaż sportowy",
+      "category": "Masaże lecznicze i klasyczne",
       "description": "Dla aktywnych i sportowców – regeneracja, która przyspiesza powrót do formy.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-normal-price",
-      "name": "Masaż sportowy z Poizometryczną relaksacją mięśni",
-      "description": "Masaż wspomagający regenerację mięśni z techniką poizometrycznej relaksacji, która skutecznie rozluźnia głęboko napięte partie ciała. Idealny dla osób aktywnych fizycznie, po treningu lub w celu poprawy zakresu ruchu i elastyczności mięśni.",
-      "clickable": true
+      "id": "sportowy-pir",
+      "name": "Masaż sportowy z poizometryczną relaksacją mięśni",
+      "category": "Masaże lecznicze i klasyczne",
+      "description": "Masaż wspomagający regenerację mięśni z techniką poizometrycznej relaksacji, która rozluźnia głęboko napięte partie ciała. Dla osób aktywnych fizycznie, po treningu lub w celu poprawy zakresu ruchu.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-normal-price",
+      "id": "kamienie",
       "name": "Masaż gorącymi kamieniami",
+      "category": "Masaże relaksacyjne",
       "description": "Ciepło kamieni w połączeniu z dotykiem – głęboki relaks i rozluźnienie mięśni.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-glowy",
+      "id": "glowy",
       "name": "Masaż indyjski głowy",
+      "category": "Twarz, głowa i stopy",
       "description": "Masaż skóry głowy, karku i ramion. Pomaga na stres, bóle głowy i napięcia. Działa też dobrze na włosy.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "30min",
+          "price": 90
+        }
+      ]
     },
     {
-      "id": "masaz-normal-price",
+      "id": "lomi-lomi",
       "name": "Masaż relaksacyjny z elementami Lomi Lomi",
+      "category": "Masaże relaksacyjne",
       "description": "Delikatny, płynny masaż inspirowany hawajską techniką Lomi Lomi. Wprowadza w głęboki stan relaksu, redukuje stres i napięcia w ciele. Długie, rytmiczne ruchy ramion i dłoni otulają ciało, przywracając harmonię duszy i ciała. Idealny na wyciszenie po intensywnym dniu.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        }
+      ]
     },
     {
-      "id": "masaz-price-1h",
+      "id": "banka",
       "name": "Masaż bańką chińską",
+      "category": "Masaże lecznicze i klasyczne",
       "description": "Masaż przy użyciu specjalnych gumowych baniek. Działa intensywnie – pomaga na cellulit, bóle pleców i napięcia.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-price-1h",
+      "id": "swieca",
       "name": "Masaż gorącą świecą",
+      "category": "Masaże relaksacyjne",
       "description": "Ciepły olejek ze świecy wmasowywany w ciało. Bardzo relaksujący i pachnący – jak rytuał spa.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-price-1h",
+      "id": "aromaterapia",
       "name": "Masaż aromaterapeutyczny",
+      "category": "Masaże relaksacyjne",
       "description": "Relaksujący masaż z użyciem pachnących olejków. Ciało odpoczywa, a zapachy koją zmysły.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-stop-40min",
+      "id": "refleksologia",
       "name": "Refleksologia stóp",
+      "category": "Twarz, głowa i stopy",
       "description": "Specjalny masaż punktów na stopach, które wpływają na całe ciało. Relaksuje i pomaga w różnych dolegliwościach.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "30min",
+          "price": 90
+        }
+      ]
     },
     {
-      "id": "masaz-price-1h",
+      "id": "relaksacyjny",
       "name": "Masaż relaksacyjny całościowy",
+      "category": "Masaże relaksacyjne",
       "description": "Poczuj głęboki spokój i odprężenie. Idealny, by oderwać się od stresu i napięć codziennego życia.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "masaz-price-1h",
+      "id": "miod",
       "name": "Masaż miodem",
+      "category": "Masaże relaksacyjne",
       "description": "Naturalny detoks i regeneracja skóry. Masaż miodem działa oczyszczająco, poprawia krążenie i odżywia ciało dzięki właściwościom antybakteryjnym i nawilżającym miodu. Idealny dla osób zestresowanych, z przemęczoną skórą i napięciem w ciele. Skóra staje się gładka, jędrna i pełna blasku.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        }
+      ]
     },
     {
-      "id": "TAILORED",
-      "name": "Masaż TAILORED MASSAGE",
-      "description": "Kompliacja różnych rodzajów masażu podczas jednego zabiegu dostosowanego do potrzeb organizmu pacjenta. Masaż dopasowany do Ciebie. Masażysta wybiera najlepsze techniki, by pomóc Twojemu ciału dokładnie tam, gdzie trzeba.",
-      "clickable": true
+      "id": "tailored",
+      "name": "Tailored massage",
+      "category": "Masaże relaksacyjne",
+      "description": "Połączenie różnych technik masażu podczas jednego zabiegu. Masażysta dobiera je do potrzeb Twojego ciała, żeby pomóc dokładnie tam, gdzie trzeba.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 150
+        },
+        {
+          "time": "1h 30min",
+          "price": 200
+        },
+        {
+          "time": "2h",
+          "price": 300
+        }
+      ],
+      "featured": true
     },
     {
-      "id": "bambusami",
+      "id": "bambusy",
       "name": "Masaż bambusami",
-      "description": "Masaż bambusami to wyjątkowa technika, która łączy głęboki relaks z intensywnym działaniem na mięśnie. Specjalne, podgrzane pałeczki bambusowe pomagają rozluźnić napięcie, poprawić krążenie i modelować sylwetkę. To doskonały wybór dla osób, które czują spięcie, przemęczenie lub chcą poprawić jędrność skóry. Efekty: <br>✨ redukcja napięcia mięśniowego <br>✨ poprawa krążenia i drenaż limfatyczny <br>✨ wygładzenie i ujędrnienie skóry <br>✨ uczucie lekkości i głębokiego relaksu Dla kogo: <br>👉 idealny dla osób aktywnych fizycznie, z napięciem w plecach, nogach lub karku <br>👉 świetny wybór dla kobiet, które chcą ujędrnić ciało i poprawić jego kształt",
-      "clickable": true
+      "category": "Masaże relaksacyjne",
+      "description": "Podgrzane pałeczki bambusowe łączą głęboki relaks z intensywnym działaniem na mięśnie. Rozluźniają napięcia, poprawiają krążenie i drenaż limfatyczny, wygładzają i ujędrniają skórę. Dobry wybór przy napięciu w plecach, nogach lub karku.",
+      "prices": [
+        {
+          "time": "1h",
+          "price": 230
+        }
+      ]
     },
     {
-      "id": "masaż relaksacyjny +",
+      "id": "peeling-gruby",
       "name": "Masaż relaksacyjny + peeling gruboziarnisty",
+      "category": "Masaż z peelingiem",
       "description": "Zabieg łączy relaksacyjny masaż całego ciała z intensywnym peelingiem gruboziarnistym. Peeling usuwa martwy naskórek, wygładza skórę i pobudza krążenie, a masaż odpręża mięśnie i redukuje stres. Efekty: gładka i odświeżona skóra, lekkość w ciele, pełen relaks.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h 15min",
+          "price": 170
+        }
+      ]
     },
     {
-      "id": "masaż relaksacyjny +",
+      "id": "peeling-sredni",
       "name": "Masaż relaksacyjny + peeling średnioziarnisty",
+      "category": "Masaż z peelingiem",
       "description": "Połączenie masażu relaksacyjnego i peelingu średnioziarnistego dla osób, które chcą jednocześnie oczyścić skórę i się odprężyć. Idealny balans między oczyszczaniem a delikatnością. Efekty: skóra miękka i promienna, ciało zrelaksowane, umysł wyciszony.",
-      "clickable": true
+      "prices": [
+        {
+          "time": "1h 15min",
+          "price": 170
+        }
+      ]
     },
     {
-      "id": "masaż relaksacyjny +",
-      "name": "Masaż relaksacyjny + peeling delikatny (cukrowy/sol)",
-      "description": "Zmysłowy masaż relaksacyjny w połączeniu z peelingiem delikatnym – cukrowym lub solnym z olejkami. Polecany dla skóry wrażliwej, potrzebującej odżywienia i nawilżenia. Efekty: jedwabista skóra, głęboki relaks, poprawa nastroju.",
-      "clickable": true
+      "id": "peeling-delikatny",
+      "name": "Masaż relaksacyjny + peeling delikatny (cukrowy lub solny)",
+      "category": "Masaż z peelingiem",
+      "description": "Masaż relaksacyjny połączony z delikatnym peelingiem cukrowym lub solnym z olejkami. Polecany dla skóry wrażliwej, potrzebującej odżywienia i nawilżenia.",
+      "prices": [
+        {
+          "time": "1h 15min",
+          "price": 170
+        }
+      ]
     }
   ]
 }

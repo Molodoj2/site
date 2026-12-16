@@ -1,84 +1,148 @@
-// --- Константи ---
-const DISCOUNT_ACTIVE = false; // <-- ставиш true або false
-const DISCOUNT = DISCOUNT_ACTIVE ? 0.2 : 0;
+// Twój Masażysta — спільний скрипт для всіх сторінок.
+// Ціни та послуги редагуються в assets/data/services.json.
+
 const BOOKING_URL = 'https://twojmasazystagdynia.booksy.com/a/';
+const SALON_EMAIL = 'gdyniatwojmasazysta@gmail.com';
 
-const prices = {
-  "masaz-normal-price": [{ time: "1h", price: 150 }, { time: "1h 30min", price: 200 }],
-  "masaz-price-40min": [{ time: "40min", price: 120 }, { time: "1h", price: 150 }],
-  "masaz-dla-dwojga": [{ time: "1h", price: 300 }, { time: "1h 30min", price: 400 }],
-  "masaz-stop": [{ time: "40min", price: 100 }, { time: "1h", price: 140 }],
-  "masaz-twarzy": [{ time: "1h 30min", price: 200 }],
-  "masaz-price-1h": [{ time: "1h", price: 150 }],
-  "masaz-glowy": [{ time: "30min", price: 90 }],
-  "masaz-stop-40min": [{ time: "30min", price: 90 }],
-  "TAILORED": [{ time: "1h", price: 150 }, { time: "1h 30min", price: 200 }, { time: "2h", price: 300 }],
-  "bambusami": [{ time: "1h", price: 230 }],
-  "masaż relaksacyjny +": [{ time: "1h 15min", price: 170 }],
-};
-
-// --- Ініціалізація ---
 document.addEventListener('DOMContentLoaded', async () => {
-  await loadServices();
-  initPrices();
-  initServiceClicks();
-  initGallery();
   initMenu();
+  initGallery();
   initScrollToTop();
+  initCookieBanner();
+
+  const needsData = document.querySelector('[data-services], #voucher-order');
+  if (!needsData) return;
+  const data = await loadServices();
+  if (!data) return;
+  renderServices(data);
+  initVoucherOrder(data);
 });
 
-// --- Завантаження та рендерування сервісів з JSON (сторінка з повним прайсом) ---
+// --- Дані ---
 async function loadServices() {
-  const grid = document.getElementById('services-grid');
-  if (!grid) return;
-
   try {
     const response = await fetch('assets/data/services.json');
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data = await response.json();
-
-    grid.innerHTML = data.services.map(service => `
-      <div class="service ${service.clickable ? 'clickable' : ''}" data-service="${service.id}">
-        <h3>${service.name}</h3>
-        <p>${service.description}</p>
-        <div class="price-list"></div>
-      </div>
-    `).join('');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
   } catch (error) {
-    console.error('Помилка завантаження сервісів:', error);
+    console.error('Nie udało się wczytać cennika:', error);
+    document.querySelectorAll('[data-services]').forEach(el => {
+      el.innerHTML = `<p class="load-error">Nie udało się wczytać cennika. Zadzwoń: <a href="tel:+48519384960">519 384 960</a>.</p>`;
+    });
+    return null;
   }
 }
 
-// --- Клік по послузі відкриває Booksy ---
-function initServiceClicks() {
-  document.querySelectorAll('.service.clickable').forEach(service => {
-    service.addEventListener('click', e => {
-      if (e.target.closest('a')) return;
-      window.open(BOOKING_URL, '_blank', 'noopener');
-    });
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formatPrice = value => `${Number.isInteger(value) ? value : value.toFixed(2).replace('.', ',')} zł`;
+const finalPrice = (price, discount) => Math.round(price * (1 - (discount || 0)) * 100) / 100;
+
+function priceRows(service, discount) {
+  return service.prices.map(({ time, price }) => `
+    <div class="price-item">
+      <span class="time">${escapeHtml(time)}</span>
+      <span class="leader" aria-hidden="true"></span>
+      ${discount ? `<span class="old-price">${formatPrice(price)}</span>` : ''}
+      <span class="price">${formatPrice(finalPrice(price, discount))}</span>
+    </div>`).join('');
+}
+
+function serviceCard(service, discount) {
+  return `
+    <article class="service">
+      <h3><a class="service-link" href="${BOOKING_URL}" target="_blank" rel="noopener">${escapeHtml(service.name)}</a></h3>
+      <p>${escapeHtml(service.description)}</p>
+      <div class="price-list">${priceRows(service, discount)}</div>
+    </article>`;
+}
+
+// data-services="featured" — головна; data-services="all" — повний прайс за категоріями
+function renderServices(data) {
+  const discount = data.discount || 0;
+  document.querySelectorAll('[data-services]').forEach(el => {
+    if (el.dataset.services === 'featured') {
+      el.innerHTML = data.services.filter(s => s.featured).map(s => serviceCard(s, discount)).join('');
+      return;
+    }
+    el.innerHTML = data.categories.map(cat => {
+      const items = data.services.filter(s => s.category === cat);
+      if (!items.length) return '';
+      return `
+        <section class="price-category" aria-label="${escapeHtml(cat)}">
+          <h2 class="cat-title">${escapeHtml(cat)}</h2>
+          <div class="services-grid">${items.map(s => serviceCard(s, discount)).join('')}</div>
+        </section>`;
+    }).join('');
   });
 }
 
-// --- Ціни ---
-const formatPrice = value => `${Number.isInteger(value) ? value : value.toFixed(2).replace('.', ',')} zł`;
+// --- Замовлення ваучера на подарунок (prezent.html) ---
+function initVoucherOrder(data) {
+  const form = document.getElementById('voucher-order');
+  if (!form) return;
 
-function initPrices() {
-  document.querySelectorAll('.service').forEach(service => {
-    const list = service.querySelector('.price-list');
-    const items = prices[service.dataset.service];
-    if (!items || !list) return;
+  const serviceSel = form.elements.service;
+  const timeSel = form.elements.time;
+  const priceOut = document.getElementById('order-price');
+  const result = document.getElementById('order-result');
+  const discount = data.discount || 0;
 
-    list.innerHTML = items.map(({ time, price }) => {
-      const discounted = Math.round(price * (1 - DISCOUNT) * 100) / 100;
-      return `
-        <div class="price-item">
-          <span class="time">${time}</span>
-          <span class="leader" aria-hidden="true"></span>
-          ${DISCOUNT_ACTIVE ? `<span class="old-price">${formatPrice(price)}</span>` : ''}
-          <span class="${DISCOUNT_ACTIVE ? 'new-price' : 'price'}">${formatPrice(discounted)}</span>
-        </div>
-      `;
-    }).join('');
+  serviceSel.innerHTML = data.categories.map(cat => `
+    <optgroup label="${escapeHtml(cat)}">
+      ${data.services.filter(s => s.category === cat).map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('')}
+    </optgroup>`).join('');
+
+  const preset = new URLSearchParams(location.search).get('usluga');
+  serviceSel.value = data.services.some(s => s.id === preset) ? preset : 'dla-dwojga';
+
+  const current = () => data.services.find(s => s.id === serviceSel.value);
+  const fillTimes = () => {
+    timeSel.innerHTML = current().prices.map((p, i) => `<option value="${i}">${escapeHtml(p.time)}</option>`).join('');
+    updatePrice();
+  };
+  const updatePrice = () => {
+    const p = current().prices[timeSel.value];
+    priceOut.textContent = formatPrice(finalPrice(p.price, discount));
+  };
+
+  serviceSel.addEventListener('change', fillTimes);
+  timeSel.addEventListener('change', updatePrice);
+  fillTimes();
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const s = current();
+    const p = s.prices[timeSel.value];
+    const f = form.elements;
+    const opt = (label, value) => (value.trim() ? `${label}: ${value.trim()}` : null);
+    const body = [
+      'Dzień dobry, chcę zamówić voucher podarunkowy.',
+      '',
+      `Usługa: ${s.name}`,
+      `Czas: ${p.time}`,
+      `Cena: ${formatPrice(finalPrice(p.price, discount))}`,
+      `Liczba voucherów: ${f.count.value}`,
+      opt('Dla kogo (imię na voucherze)', f.recipient.value),
+      '',
+      `Imię i nazwisko: ${f.name.value.trim()}`,
+      `Telefon: ${f.phone.value.trim()}`,
+      opt('E-mail', f.email.value),
+      opt('Wiadomość', f.message.value),
+    ].filter(l => l !== null).join('\n');
+    const subject = `Zamówienie vouchera: ${s.name} (${p.time})`;
+
+    result.hidden = false;
+    result.querySelector('pre').textContent = body;
+    window.location.href = `mailto:${SALON_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  document.getElementById('order-copy')?.addEventListener('click', async () => {
+    const text = result.querySelector('pre').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById('order-copy').textContent = 'Skopiowano';
+    } catch { /* clipboard недоступний — текст видно на сторінці */ }
   });
 }
 
@@ -100,7 +164,6 @@ function initGallery() {
     const img = i.querySelector('img');
     return img?.dataset.full || img?.src;
   }).filter(Boolean);
-  if (!images.length) return;
 
   let currentIndex = 0;
   if (totalSpan) totalSpan.textContent = images.length;
@@ -110,7 +173,6 @@ function initGallery() {
     lightboxImg.src = images[currentIndex];
     if (currentSpan) currentSpan.textContent = currentIndex + 1;
   };
-
   const open = i => {
     showImage(i);
     lightbox.classList.add('visible');
@@ -171,7 +233,7 @@ function initMenu() {
   };
 
   hamburger.addEventListener('click', () => setOpen(!menu.classList.contains('active')));
-  menu.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => setOpen(false)));
+  menu.querySelectorAll('a').forEach(el => el.addEventListener('click', () => setOpen(false)));
   document.addEventListener('click', e => {
     if (!hamburger.contains(e.target) && !menu.contains(e.target)) setOpen(false);
   });
@@ -188,6 +250,32 @@ function initScrollToTop() {
   window.addEventListener('scroll', () => {
     btn.classList.toggle('visible', window.scrollY > 600);
   }, { passive: true });
-
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// --- Згода на cookies (Google Analytics, Consent Mode v2) ---
+function initCookieBanner() {
+  let stored = null;
+  try { stored = localStorage.getItem('cookie-consent'); } catch { /* приватний режим */ }
+  if (stored) return;
+
+  const banner = document.createElement('div');
+  banner.className = 'cookie-banner';
+  banner.setAttribute('role', 'region');
+  banner.setAttribute('aria-label', 'Pliki cookie');
+  banner.innerHTML = `
+    <p>Używamy plików cookie Google Analytics, żeby wiedzieć, ile osób odwiedza stronę. Włączymy je tylko za Twoją zgodą. <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
+    <div class="cookie-actions">
+      <button class="btn btn--line" data-consent="denied">Odrzuć</button>
+      <button class="btn btn--gold" data-consent="granted">Akceptuję</button>
+    </div>`;
+  document.body.appendChild(banner);
+
+  banner.addEventListener('click', e => {
+    const choice = e.target.closest('[data-consent]')?.dataset.consent;
+    if (!choice) return;
+    try { localStorage.setItem('cookie-consent', choice); } catch { /* ignore */ }
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: choice });
+    banner.remove();
+  });
 }

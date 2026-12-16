@@ -1,197 +1,226 @@
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+// Генератор ваучерів для власника салону (voucher.html).
+// Ваучер дійсний лише тоді, коли його код записано в реєстр (історія нижче
+// або ваша таблиця Google). Сама сторінка нічого не продає і не перевіряє.
 
-function randomChars(length) {
-  let result = "";
-  for (let i = 0; i < length; i++) {
-    result += CHARS[Math.floor(Math.random() * CHARS.length)];
-  }
-  return result;
+const VALID_MONTHS = 4;
+const HISTORY_KEY = 'voucher-history';
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // без 0/O та 1/I
+
+const $ = id => document.getElementById(id);
+const fmtPrice = v => `${Number.isInteger(v) ? v : v.toFixed(2).replace('.', ',')} zł`;
+const isoDate = d => d.toISOString().slice(0, 10);
+const plDate = iso => iso ? iso.split('-').reverse().join('.') : '';
+
+function randomCode(len) {
+  const bytes = crypto.getRandomValues(new Uint8Array(len));
+  return [...bytes].map(b => CODE_CHARS[b % CODE_CHARS.length]).join('');
 }
+const newVoucherCode = () => `TM-${randomCode(4)}-${randomCode(4)}`;
 
-function generateCode(format) {
-  return format.map(part =>
-    typeof part === "number" ? randomChars(part) : part
-  ).join("");
-}
+let services = [];
 
-
-document.addEventListener("DOMContentLoaded", () => {
-  const securityCode = generateCode([10]);
-  const voucherCode = generateCode(["VS-", 4, "-", 4, "-", 4, "-", 4]);
-
-  document.getElementById("securityCode").textContent = securityCode;
-  document.getElementById("voucherCode").textContent = voucherCode;
-
-  const qrData = JSON.stringify({
-    voucher: voucherCode,
-    security: securityCode
-  });
-
-  const qrContainer = document.getElementById("qrcode");
-  new QRCode(qrContainer, {
-    text: qrData,
-    width: 140,
-    height: 140
-  });
-});
-
-
-async function saveVoucher(email) {
-  const voucherCode = document.getElementById("voucherCode").textContent;
-  const securityCode = document.getElementById("securityCode").textContent;
-  const date = new Date().toISOString();
+document.addEventListener('DOMContentLoaded', async () => {
+  const form = $('voucher-form');
+  if (!form) return;
 
   try {
-    const response = await fetch("https://your-worker-url.workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, voucherCode, securityCode, date }),
-    });
+    const res = await fetch('assets/data/services.json');
+    const data = await res.json();
+    services = data.services;
+    form.elements.service.innerHTML = data.categories.map(cat => `
+      <optgroup label="${cat}">
+        ${services.filter(s => s.category === cat).map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+      </optgroup>`).join('');
+    form.elements.service.value = 'dla-dwojga';
+  } catch (e) {
+    console.error(e);
+    $('tool-error').hidden = false;
+  }
 
-    const result = await response.json();
-    console.log("Voucher saved:", result);
-  } catch (err) {
-    console.error("Error saving voucher:", err);
+  const today = new Date();
+  const until = new Date(today);
+  until.setMonth(until.getMonth() + VALID_MONTHS);
+  form.elements.issued.value = isoDate(today);
+  form.elements.valid.value = isoDate(until);
+  form.elements.code.value = newVoucherCode();
+  form.elements.security.value = randomCode(6);
+
+  const fillTimes = () => {
+    const s = currentService();
+    if (!s) return;
+    form.elements.time.innerHTML = s.prices.map((p, i) => `<option value="${i}">${p.time}</option>`).join('');
+    form.elements.price.value = s.prices[0].price;
+    render();
+  };
+
+  form.elements.service.addEventListener('change', fillTimes);
+  form.elements.time.addEventListener('change', () => {
+    form.elements.price.value = currentService().prices[form.elements.time.value].price;
+    render();
+  });
+  form.elements.issued.addEventListener('change', () => {
+    const d = new Date(form.elements.issued.value);
+    if (isNaN(d)) return;
+    d.setMonth(d.getMonth() + VALID_MONTHS);
+    form.elements.valid.value = isoDate(d);
+    render();
+  });
+  form.addEventListener('input', render);
+
+  $('new-code').addEventListener('click', () => {
+    form.elements.code.value = newVoucherCode();
+    form.elements.security.value = randomCode(6);
+    render();
+  });
+  $('download-pdf').addEventListener('click', downloadPdf);
+  $('copy-row').addEventListener('click', copyRow);
+  $('export-csv').addEventListener('click', exportCsv);
+
+  fillTimes();
+  renderHistory();
+  fitPreview();
+  window.addEventListener('resize', fitPreview);
+});
+
+// Картка має фіксований розмір 840×592 (A5); у прев'ю масштабуємо під ширину колонки.
+function fitPreview() {
+  const box = document.querySelector('.voucher-preview');
+  const card = $('voucher-card');
+  if (!box || !card) return;
+  const scale = Math.min(1, box.clientWidth / 840);
+  card.style.transform = `scale(${scale})`;
+  box.style.height = `${592 * scale}px`;
+}
+
+function currentService() {
+  return services.find(s => s.id === $('voucher-form').elements.service.value);
+}
+
+function readForm() {
+  const f = $('voucher-form').elements;
+  const s = currentService();
+  return {
+    code: f.code.value.trim(),
+    security: f.security.value.trim(),
+    service: s ? s.name : '',
+    time: s ? s.prices[f.time.value]?.time || '' : '',
+    price: Number(f.price.value) || 0,
+    recipient: f.recipient.value.trim(),
+    from: f.from.value.trim(),
+    issued: f.issued.value,
+    valid: f.valid.value,
+  };
+}
+
+function render() {
+  const v = readForm();
+  $('v-service').textContent = v.service;
+  $('v-time').textContent = v.time;
+  $('v-price').textContent = v.price ? fmtPrice(v.price) : '';
+  $('v-recipient-row').hidden = !v.recipient;
+  $('v-recipient').textContent = v.recipient;
+  $('v-from-row').hidden = !v.from;
+  $('v-from').textContent = v.from;
+  $('v-code').textContent = v.code;
+  $('v-security').textContent = v.security;
+  $('v-valid').textContent = plDate(v.valid);
+
+  const qr = qrcode(0, 'M');
+  qr.addData(`Twój Masażysta Gdynia | Voucher ${v.code} | Kod: ${v.security} | ${v.service} ${v.time} | Ważny do ${plDate(v.valid)}`);
+  qr.make();
+  $('v-qr').src = qr.createDataURL(4, 2);
+}
+
+async function downloadPdf() {
+  const btn = $('download-pdf');
+  const v = readForm();
+  if (!v.code || !v.service) return;
+  btn.disabled = true;
+  btn.textContent = 'Tworzę PDF…';
+
+  try {
+    await document.fonts.ready;
+    // Знімаємо копію в повному розмірі, без масштабування прев'ю.
+    const card = $('voucher-card');
+    const clone = card.cloneNode(true);
+    clone.id = 'voucher-card-print';
+    clone.style.transform = 'none';
+    clone.style.borderRadius = '0';
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-10000px;top:0;';
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+
+    const canvas = await html2canvas(clone, { scale: 3, backgroundColor: null, useCORS: true });
+    holder.remove();
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 148);
+    pdf.setProperties({ title: `Voucher ${v.code}`, author: 'Twój Masażysta Gdynia' });
+    pdf.save(`voucher_${v.code}.pdf`);
+
+    saveToHistory(v);
+  } catch (e) {
+    console.error(e);
+    alert('Nie udało się utworzyć PDF. Spróbuj ponownie.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Pobierz PDF';
   }
 }
 
-function generatePDF(email) {
-  const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4"
-  });
+// --- Реєстр ---
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch { return []; }
+}
 
-  const pageWidth = pdf.internal.pageSize.getWidth();
-  const pageHeight = pdf.internal.pageSize.getHeight();
-  const margin = 20;
-  const contentWidth = pageWidth - (2 * margin);
-  
-  pdf.setFillColor(35, 61, 0);
-  pdf.rect(0, 0, pageWidth, pageHeight, 'F');
-  
-  pdf.setFillColor(200, 100, 50);
-  pdf.rect(0, 0, pageWidth, 8, 'F');
-  pdf.rect(0, pageHeight - 8, pageWidth, 8, 'F');
-  
-  let y = 35;
-  
-  pdf.setDrawColor(200, 100, 50);
-  pdf.setLineWidth(0.8);
-  pdf.roundedRect(margin, 15, contentWidth, pageHeight - 30, 3, 3);
-  
-  pdf.setDrawColor(220, 150, 100);
-  pdf.setLineWidth(0.3);
-  pdf.roundedRect(margin + 5, 20, contentWidth - 10, pageHeight - 40, 2, 2);
-  
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(24);
-  pdf.setTextColor(200, 100, 50);
-  pdf.text("Voucher na Masaź", pageWidth / 2, y, { align: "center" });
-  
-  y += 10;
-  pdf.setFontSize(18);
-  pdf.text("dla dwojga", pageWidth / 2, y, { align: "center" });
-  
-  y += 8;
-  pdf.setDrawColor(200, 100, 50);
-  pdf.setLineWidth(0.5);
-  const lineLength = 60;
-  pdf.line(pageWidth / 2 - lineLength / 2, y, pageWidth / 2 + lineLength / 2, y);
-  
-  pdf.setFillColor(200, 100, 50);
-  pdf.circle(pageWidth / 2 - lineLength / 2, y, 1.5, 'F');
-  pdf.circle(pageWidth / 2 + lineLength / 2, y, 1.5, 'F');
-  
-  y += 15;
-  
-  pdf.setDrawColor(220, 180, 150);
-  pdf.setFillColor(255, 250, 245);
-  pdf.setLineWidth(0.3);
-  pdf.roundedRect(margin + 15, y, contentWidth - 30, 20, 2, 2, 'FD');
-  
-  pdf.setFont("helvetica", "italic");
-  pdf.setFontSize(12);
-  pdf.setTextColor(80, 80, 80);
-  pdf.text("Masaź dla dwóch osób", pageWidth / 2, y + 8, { align: "center" });
-  pdf.text("w tym samym czasie i pokoju", pageWidth / 2, y + 14, { align: "center" });
-  
-  y += 35;
-  
-  const securityCode = document.getElementById("securityCode").textContent;
-  const voucherCode = document.getElementById("voucherCode").textContent;
-  
-  pdf.setDrawColor(200, 150, 100);
-  pdf.setFillColor(255, 248, 240);
-  pdf.roundedRect(margin + 20, y, contentWidth - 40, 25, 2, 2, 'FD');
-  
-  pdf.setFont("helvetica", "normal");
-  pdf.setFontSize(11);
-  pdf.setTextColor(100, 100, 100);
-  pdf.text("Kod zabezpieczający:", pageWidth / 2, y + 8, { align: "center" });
-  
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(14);
-  pdf.setTextColor(200, 100, 50);
-  pdf.text(securityCode, pageWidth / 2, y + 15, { align: "center" });
-  
-  pdf.setFont("helvetica", "normal");
-  pdf.setFontSize(10);
-  pdf.setTextColor(120, 120, 120);
-  pdf.text("Kod vouchera:", pageWidth / 2, y + 20, { align: "center" });
+function saveToHistory(v) {
+  const list = getHistory().filter(x => x.code !== v.code);
+  list.unshift(v);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+  renderHistory();
+}
 
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(14);
-  pdf.setTextColor(200, 100, 50);
-  pdf.text(voucherCode, pageWidth / 2, y + 30, { align: "center" });
-  
-  y += 40;
-  
-  const qrCanvas = document.querySelector("#qrcode canvas");
-  if (qrCanvas) {
-    const imgData = qrCanvas.toDataURL("image/png");
-    const qrSize = 55;
-    
-    pdf.setFillColor(255, 255, 255);
-    pdf.roundedRect(pageWidth / 2 - qrSize / 2 - 3, y - 3, qrSize + 6, qrSize + 6, 2, 2, 'F');
-    
-    pdf.addImage(imgData, "PNG", pageWidth / 2 - qrSize / 2, y, qrSize, qrSize);
-    y += qrSize + 5;
+const COLUMNS = [
+  ['issued', 'Data wystawienia'], ['code', 'Kod vouchera'], ['security', 'Kod zabezpieczający'],
+  ['service', 'Usługa'], ['time', 'Czas'], ['price', 'Cena (zł)'], ['recipient', 'Dla'],
+  ['from', 'Od'], ['valid', 'Ważny do'],
+];
+
+function renderHistory() {
+  const list = getHistory();
+  const body = $('history-body');
+  $('history-empty').hidden = list.length > 0;
+  $('history-table').hidden = list.length === 0;
+  body.innerHTML = list.map(v => `<tr>${COLUMNS.map(([k]) => `<td>${String(v[k] ?? '').replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
+}
+
+async function copyRow() {
+  const v = readForm();
+  const row = COLUMNS.map(([k]) => v[k]).join('\t');
+  try {
+    await navigator.clipboard.writeText(row);
+    flash($('copy-row'), 'Skopiowano');
+  } catch {
+    prompt('Skopiuj wiersz:', row);
   }
-  
-  y += 15;
-  
-  pdf.setDrawColor(200, 100, 50);
-  pdf.setFillColor(255, 245, 235);
-  pdf.setLineWidth(0.5);
-  pdf.roundedRect(margin + 25, y, contentWidth - 50, 28, 2, 2, 'FD');
-  
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(16);
-  pdf.setTextColor(200, 100, 50);
-  pdf.text("Cena: 150 zł", pageWidth / 2, y + 10, { align: "center" });
-  
-  pdf.setFont("helvetica", "normal");
-  pdf.setFontSize(12);
-  pdf.setTextColor(50, 150, 50);
-  pdf.text("Zniżka: 21,51 zł", pageWidth / 2, y + 20, { align: "center" });
-  
-  y += 40;
-  
-  pdf.setDrawColor(220, 180, 150);
-  pdf.setLineWidth(0.3);
-  pdf.line(margin + 30, y, pageWidth - margin - 30, y);
-  
-  y += 8;
-  pdf.setFont("helvetica", "italic");
-  pdf.setFontSize(9);
-  pdf.setTextColor(150, 150, 150);
-  pdf.text("Voucher ważny przez 4 miesięcy od daty zakupu", pageWidth / 2, y, { align: "center" });
-  
-  pdf.save(`voucher_${voucherCode}.pdf`);
+}
 
-  if (email) {
-    saveVoucher(email); // автоматично зберігаємо на Cloudflare KV
-  }
+function exportCsv() {
+  const list = getHistory();
+  const esc = x => `"${String(x ?? '').replace(/"/g, '""')}"`;
+  const csv = [COLUMNS.map(([, h]) => esc(h)).join(';'), ...list.map(v => COLUMNS.map(([k]) => esc(v[k])).join(';'))].join('\r\n');
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `vouchery_${isoDate(new Date())}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function flash(el, text) {
+  const old = el.textContent;
+  el.textContent = text;
+  setTimeout(() => { el.textContent = old; }, 1500);
 }

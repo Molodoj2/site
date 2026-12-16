@@ -3,31 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Voucher – Twój Masażysta Gdynia</title>
+  <title>Wystaw voucher – Twój Masażysta (dla salonu)</title>
+  <meta name="description" content="Narzędzie salonu do wystawiania voucherów.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#152503">
-  <link rel="icon" href="assets/photo/icons/Logo1.jpg" type="image/jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Twój Masażysta Gdynia">
+  <meta property="og:title" content="Wystaw voucher – Twój Masażysta (dla salonu)">
+  <meta property="og:description" content="Narzędzie salonu do wystawiania voucherów.">
+  <meta property="og:image" content="assets/photo/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/photo/icons/Logo1.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/main.js" defer></script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8996E8J8JQ"></script>
+  <script src="assets/vendor/qrcode.js" defer></script>
+  <script src="assets/vendor/html2canvas.min.js" defer></script>
+  <script src="assets/vendor/jspdf.umd.min.js" defer></script>
+  <script src="assets/js/voucher.js" defer></script>
+  <!-- Google tag (gtag.js) — działa w trybie zgody: analityka tylko po kliknięciu „Akceptuję” -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    var consent = null;
+    try { consent = localStorage.getItem('cookie-consent'); } catch (e) {}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: consent === 'granted' ? 'granted' : 'denied'
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-8996E8J8JQ');
   </script>
-  <script src="assets/js/voucher.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8996E8J8JQ"></script>
 </head>
 
 <body class="has-mobile-bar">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
   <header>
     <div class="header-content">
       <a class="logo" href="index.html">
@@ -36,36 +50,116 @@
       </a>
       <nav id="menu" aria-label="Menu główne">
         <a href="index.html#about">O nas</a>
-        <a href="groupon.html">Cennik</a>
+        <a href="cennik.html">Cennik</a>
+        <a href="prezent.html">Voucher na prezent</a>
         <a href="index.html#reviews">Opinie</a>
         <a href="index.html#gallery">Galeria</a>
         <a href="index.html#contacts">Kontakt</a>
       </nav>
       <a class="btn btn--gold header-cta" href="https://twojmasazystagdynia.booksy.com/a/" target="_blank" rel="noopener">Zarezerwuj</a>
-      <button class="hamburger" id="hamburger" aria-label="Otwórz menu" aria-controls="menu">
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main>
-    <section class="band page-title">
+  <main id="main">
+    <section class="band page-top">
       <div class="wrap">
-        <h2>Voucher</h2>
-        <div id="voucher">
-          <h3>Voucher na Masaż dla dwojga</h3>
-          <p>Masaż dla dwóch osób w tym samym czasie i pokoju.</p>
-          <div id="qrcode"></div>
-          <p id="codes">
-            Kod zabezpieczający: <b id="securityCode"></b><br>
-            Kod vouchera: <b id="voucherCode"></b>
-          </p>
-          <div class="section small">
-            Cena: 150 zł<br>
-            Zniżka: 21,51 zł
+        <h1>Wystaw voucher</h1>
+        <p class="lead">Strona dla salonu. Voucher jest ważny tylko wtedy, gdy jego kod jest zapisany w rejestrze poniżej lub w Waszej tabeli. Wystawiaj go po otrzymaniu płatności.</p>
+        <p id="tool-error" class="load-error" hidden>Nie udało się wczytać cennika. Odśwież stronę.</p>
+
+        <div class="tool-grid">
+          <form id="voucher-form" class="order-form" onsubmit="return false">
+            <div class="field">
+              <label for="v-service-in">Zabieg</label>
+              <select id="v-service-in" name="service"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="v-time-in">Czas</label>
+                <select id="v-time-in" name="time"></select>
+              </div>
+              <div class="field">
+                <label for="v-price-in">Cena (zł)</label>
+                <input id="v-price-in" name="price" type="number" min="0" step="1">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="v-recipient-in">Dla <span class="opt">(opcjonalnie)</span></label>
+                <input id="v-recipient-in" name="recipient" type="text">
+              </div>
+              <div class="field">
+                <label for="v-from-in">Od <span class="opt">(opcjonalnie)</span></label>
+                <input id="v-from-in" name="from" type="text">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="v-issued-in">Data wystawienia</label>
+                <input id="v-issued-in" name="issued" type="date">
+              </div>
+              <div class="field">
+                <label for="v-valid-in">Ważny do</label>
+                <input id="v-valid-in" name="valid" type="date">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="v-code-in">Kod vouchera</label>
+                <input id="v-code-in" name="code" type="text" readonly>
+              </div>
+              <div class="field">
+                <label for="v-security-in">Kod zabezpieczający</label>
+                <input id="v-security-in" name="security" type="text" readonly>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn--gold" id="download-pdf">Pobierz PDF</button>
+              <button type="button" class="btn btn--line" id="copy-row">Kopiuj wiersz do tabeli</button>
+              <button type="button" class="btn btn--line" id="new-code">Nowy kod</button>
+            </div>
+            <p class="form-note">„Pobierz PDF” zapisuje voucher także w rejestrze tej przeglądarki. „Kopiuj wiersz” kopiuje dane do wklejenia w Arkuszu Google lub Excelu.</p>
+          </form>
+
+          <div class="voucher-preview">
+            <div class="voucher-card" id="voucher-card">
+              <div class="vc-side">
+                <img src="assets/photo/icons/logo.webp" alt="" class="vc-logo">
+                <p class="vc-brand">Twój Masażysta</p>
+                <p class="vc-city">Gdynia, ul. Morska 20</p>
+              </div>
+              <div class="vc-main">
+                <p class="vc-kicker">Voucher podarunkowy</p>
+                <p class="vc-service" id="v-service"></p>
+                <p class="vc-time"><span id="v-time"></span><span class="vc-price" id="v-price"></span></p>
+                <p class="vc-person" id="v-recipient-row">Dla: <span id="v-recipient"></span></p>
+                <p class="vc-person" id="v-from-row">Od: <span id="v-from"></span></p>
+                <div class="vc-bottom">
+                  <div class="vc-codes">
+                    <p>Kod vouchera<br><strong id="v-code"></strong></p>
+                    <p>Kod zabezpieczający<br><strong id="v-security"></strong></p>
+                    <p>Ważny do<br><strong id="v-valid"></strong></p>
+                  </div>
+                  <img id="v-qr" class="vc-qr" alt="Kod QR vouchera">
+                </div>
+                <p class="vc-foot">Rezerwacja: tel. 519 384 960, podaj kod vouchera</p>
+              </div>
+            </div>
           </div>
         </div>
-        <button class="btn btn--gold" onclick="generatePDF()">Pobierz PDF</button>
+
+        <h2 class="history-title">Rejestr wystawionych voucherów</h2>
+        <p id="history-empty" class="note">Brak voucherów w tej przeglądarce. Rejestr zapisuje się lokalnie – regularnie eksportuj go do pliku.</p>
+        <div class="table-scroll">
+          <table id="history-table" hidden>
+            <thead><tr><th>Data</th><th>Kod</th><th>Zabezp.</th><th>Usługa</th><th>Czas</th><th>Cena</th><th>Dla</th><th>Od</th><th>Ważny do</th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn--line" id="export-csv">Eksportuj rejestr do CSV</button>
       </div>
     </section>
   </main>
@@ -77,8 +171,12 @@
 
   <footer>
     <div class="wrap">
-      <p>&copy; 2025 Twój Masażysta, ul. Morska 20, Gdynia</p>
-      <p><a href="groupon.html">Pełny cennik</a></p>
+      <p>&copy; 2025 Twój Masażysta, ul. Morska 20, 81-333 Gdynia</p>
+      <nav class="footer-links" aria-label="Stopka">
+        <a href="cennik.html">Cennik</a>
+        <a href="prezent.html">Voucher na prezent</a>
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      </nav>
     </div>
   </footer>
 </body>
