@@ -414,9 +414,6 @@ footer a:hover { color: var(--gold); }
 .section-head h1 { margin-bottom: 0; }
 .price-category + .price-category { margin-top: clamp(40px, 6vw, 72px); }
 .cat-title { font-size: var(--step-2); color: var(--ink); margin-bottom: 0.3em; }
-.split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; }
-.split h2 { margin-bottom: 0.3em; }
-.split-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .reviews-more { margin-top: 40px; }
 .reviews-more a { color: var(--gold); }
 
