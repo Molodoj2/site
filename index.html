@@ -539,9 +539,15 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Opinie klientów</h2>
-          <p class="rating"><span class="rating-value">4,99</span> / 5 – średnia z 214 ocen na Booksy</p>
+          <div class="reviews-side">
+            <p class="rating"><span class="rating-value">4,99</span> / 5 – średnia z 214 ocen na Booksy</p>
+            <div class="gallery-nav">
+              <button class="scroll-arrow" data-scroll=".reviews-grid" data-dir="-1" aria-label="Poprzednie opinie">‹</button>
+              <button class="scroll-arrow" data-scroll=".reviews-grid" data-dir="1" aria-label="Następne opinie">›</button>
+            </div>
+          </div>
         </div>
-        <div class="reviews-grid">
+        <div class="reviews-grid" tabindex="0" aria-label="Opinie klientów – przewiń w bok">
           <figure class="review-card">
             <div class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</div>
             <blockquote>Jestem po 5 masażach sportowych. Każdy kolejny poprawia stan mięśni i samopoczucie. Efekty są odczuwalne natychmiast. Nigdy wczesniej nie było takiego progresu u innych specjalistów.</blockquote>
