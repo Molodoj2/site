@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Voucher – Twój Masażysta Gdynia</title>
   <meta name="robots" content="noindex">
-  <title>Twój Masażysta Gdynia - Profesjonalny Masaż</title>
+  <meta name="theme-color" content="#152503">
   <link rel="icon" href="assets/photo/icons/Logo1.jpg" type="image/jpg">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/header.css">
-  <link rel="stylesheet" href="assets/css/personal.css">
-  <link rel="stylesheet" href="assets/css/services.css">
-  <link rel="stylesheet" href="assets/css/reviews.css">
-  <link rel="stylesheet" href="assets/css/gallery.css">
-  <link rel="stylesheet" href="assets/css/footer.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/main.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8996E8J8JQ"></script>
@@ -27,43 +23,54 @@
   </script>
 </head>
 
-<body>
+<body class="has-mobile-bar">
   <header>
-
     <div class="header-content">
-      <div class="logo" onclick="location.href='index.html'">
-        <img src="assets/photo/icons/logo.webp" alt="Twój Masażysta – logo" width="75" height="50">
+      <a class="logo" href="index.html">
+        <img src="assets/photo/icons/logo.webp" alt="" width="60" height="40">
         <span>Twój Masażysta</span>
-        <button class="hamburger" id="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-      <nav id="menu">
-        <button onclick="navigateTo('index.html')">Główna</button>
-        <button onclick="navigateTo('index.html#about')">O nas</button>
-        <button onclick="navigateTo('groupon.html#services')">Usługi</button>
-        <button onclick="navigateTo('index.html#reviews')">Opinie</button>
-        <button onclick="navigateTo('index.html#gallery')">Galeria</button>
-        <button onclick="navigateTo('groupon.html#contacts')">Kontakt</button>
-        <button onclick="navigateTo('groupon.html')">Cennik</button>
+      </a>
+      <nav id="menu" aria-label="Menu główne">
+        <a href="index.html#about">O nas</a>
+        <a href="groupon.html">Cennik</a>
+        <a href="index.html#reviews">Opinie</a>
+        <a href="index.html#gallery">Galeria</a>
+        <a href="index.html#contacts">Kontakt</a>
       </nav>
+      <a class="btn btn--gold header-cta" href="https://twojmasazystagdynia.booksy.com/a/" target="_blank" rel="noopener">Zarezerwuj</a>
+      <button class="hamburger" id="hamburger" aria-label="Otwórz menu" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-<section id="services">
-  <div class="service" data-service="masaz-dla-dwojga">
-    <h3>Voucher na Masaż dla dwojga</h3>
-    <p>Masaż dla dwóch osób w tym samym czasie i pokoju. Idealny na randkę, prezent albo wspólny relaks.</p>
-    <div class="price-list"></div>
-  </div>
-  <p>Chcesz kupić voucher na prezent? Zadzwoń: <a href="tel:+48519384960">+48 519 384 960</a> lub napisz: <a href="mailto:gdyniatwojmasazysta@gmail.com">gdyniatwojmasazysta@gmail.com</a>.</p>
-  <p>Jeżeli chcesz kupić kilka voucherów dla różnych osób, każdy voucher otrzyma swój indywidualny kod.</p>
-</section>
+  <main>
+    <section class="band page-title">
+      <div class="wrap prose">
+        <h2>Voucher na masaż</h2>
+        <div class="services-grid">
+          <div class="service" data-service="masaz-dla-dwojga">
+            <h3>Voucher na Masaż dla dwojga</h3>
+            <p>Masaż dla dwóch osób w tym samym czasie i pokoju. Dobry pomysł na randkę, prezent albo wspólny relaks.</p>
+            <div class="price-list"></div>
+          </div>
+        </div>
+        <p>Chcesz kupić voucher na prezent? Zadzwoń: <a href="tel:+48519384960">+48 519 384 960</a> lub napisz: <a href="mailto:gdyniatwojmasazysta@gmail.com">gdyniatwojmasazysta@gmail.com</a>.</p>
+        <p>Jeżeli chcesz kupić kilka voucherów dla różnych osób, każdy voucher otrzyma swój indywidualny kod.</p>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <p class="copyright">&copy; 2025 Twój Masażysta. Wszelkie prawa zastrzeżone.</p>
-</footer>
+  <div class="mobile-bar">
+    <a class="btn btn--line" href="tel:+48519384960">Zadzwoń</a>
+    <a class="btn btn--gold" href="https://twojmasazystagdynia.booksy.com/a/" target="_blank" rel="noopener">Zarezerwuj</a>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2025 Twój Masażysta, ul. Morska 20, Gdynia</p>
+      <p><a href="groupon.html">Pełny cennik</a></p>
+    </div>
+  </footer>
 </body>
 </html>
