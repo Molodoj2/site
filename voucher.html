@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>Twój Masażysta Gdynia - Profesjonalny Masaż</title>
   <link rel="icon" href="assets/photo/icons/Logo1.jpg" type="image/jpg">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -14,17 +15,9 @@
   <link rel="stylesheet" href="assets/css/footer.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 
-  <link rel="stylesheet" href="assets/css/test.css">
+  <script src="assets/js/main.js" defer></script>
   <script src="assets/js/voucher.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-</head>
-
-<body>
-  <header>
-    <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8996E8J8JQ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -33,10 +26,18 @@
 
     gtag('config', 'G-8996E8J8JQ');
   </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+  <header>
 
     <div class="header-content">
       <div class="logo" onclick="location.href='index.html'">
-        <img src="assets/photo/icons/logo.png" alt="Logo">
+        <img src="assets/photo/icons/logo.webp" alt="Twój Masażysta – logo" width="75" height="50">
         <span>Twój Masażysta</span>
         <button class="hamburger" id="hamburger">
           <span></span>
@@ -46,12 +47,12 @@
       </div>
       <nav id="menu">
         <button onclick="navigateTo('index.html')">Główna</button>
-        <button onclick="navigateTo('#about')">O nas</button>
-        <button onclick="navigateTo('#services')">Usługi</button>
-        <button onclick="navigateTo('#reviews')">Opinie</button>
-        <button onclick="navigateTo('#gallery')">Galeria</button>
-        <button onclick="navigateTo('voucher.html')">Kontakt</button>
-        <button onclick="navigateTo('groupon.html')">Groupon Voucher</button>
+        <button onclick="navigateTo('index.html#about')">O nas</button>
+        <button onclick="navigateTo('groupon.html#services')">Usługi</button>
+        <button onclick="navigateTo('index.html#reviews')">Opinie</button>
+        <button onclick="navigateTo('index.html#gallery')">Galeria</button>
+        <button onclick="navigateTo('groupon.html#contacts')">Kontakt</button>
+        <button onclick="navigateTo('groupon.html')">Cennik</button>
       </nav>
     </div>
   </header>

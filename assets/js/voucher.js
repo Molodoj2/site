@@ -33,12 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
     width: 140,
     height: 140
   });
-
-  // Одразу зберігаємо ваучер у Cloudflare KV
-  const email = prompt("Podaj swój email:"); // можна замінити на форму
-  if (email) {
-    saveVoucher(email);
-  }
 });
 
 

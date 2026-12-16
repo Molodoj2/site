@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initScrollAnimations();
   initSlider();
   initMenu();
-  initReviews();
 });
 
 // --- Завантаження та рендерування сервісів з JSON ---
@@ -125,7 +124,10 @@ function initGallery() {
 
   if (!galleryScroll || !galleryItems.length || !lightbox) return;
 
-  const images = galleryItems.map(i => i.querySelector('img')?.src).filter(Boolean);
+  const images = galleryItems.map(i => {
+    const img = i.querySelector('img');
+    return img?.dataset.full || img?.src;
+  }).filter(Boolean);
   if (!images.length) return;
 
   let currentIndex = 0;
@@ -261,6 +263,7 @@ function initSlider() {
   dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
 
   document.addEventListener('keydown', e => {
+    if (document.getElementById('lightbox')?.classList.contains('visible')) return;
     if (e.key === 'ArrowLeft') prev();
     if (e.key === 'ArrowRight') next();
   });

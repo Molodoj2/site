@@ -13,14 +13,8 @@
   <link rel="stylesheet" href="assets/css/gallery.css">
   <link rel="stylesheet" href="assets/css/footer.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-
-  <link rel="stylesheet" href="assets/css/test.css">
-  <script src="assets/js/main.js"></script>
-</head>
-
-<body>
-  <header>
-    <!-- Google tag (gtag.js) -->
+  <script src="assets/js/main.js" defer></script>
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8996E8J8JQ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -29,10 +23,14 @@
 
     gtag('config', 'G-8996E8J8JQ');
   </script>
+</head>
+
+<body>
+  <header>
 
     <div class="header-content">
       <div class="logo" onclick="location.href='#home'">
-        <img src="assets/photo/icons/logo.png" alt="Logo">
+        <img src="assets/photo/icons/logo.webp" alt="Twój Masażysta – logo" width="75" height="50">
         <span>Twój Masażysta</span>
         <button class="hamburger" id="hamburger">
           <span></span>
@@ -51,8 +49,8 @@
     </div>
   </header>
   
-<section id="home" class="hero" style="margin: 0px auto; background: linear-gradient(rgba(35, 61, 0, 0.8), rgba(35, 61, 0, 0.8)), url('assets/photo/personal/0.jpg') center center / cover no-repeat;">
-  <img src="assets/photo/icons/logo.png" alt="Twój Masażysta">
+<section id="home" class="hero" style="margin: 0px auto; background: linear-gradient(rgba(35, 61, 0, 0.8), rgba(35, 61, 0, 0.8)), url('assets/photo/personal/0.webp') center center / cover no-repeat;">
+  <img src="assets/photo/icons/logo.webp" alt="Twój Masażysta">
   <h2>Twój Masażysta Gdynia</h2>
   <h3>Profesjonalny masaż dopasowany do Twoich potrzeb</h3>
   <script type="text/javascript" src="https://booksy.com/widget/code.js?id=303989&country=pl&lang=pl"></script>
@@ -62,24 +60,23 @@
   <h2>O nas</h2>
   <p>Twój Masażysta to miejsce, gdzie profesjonalizm spotyka się z prawdziwym relaksem. Salon wyróżnia się indywidualnym podejściem do klienta, przyjazną atmosferą oraz wysokim poziomem umiejętności masażystów. To idealne miejsce, aby pozbyć się napięcia i bólu, odzyskać siły oraz poczuć prawdziwą troskę o swoje ciało.</p>
   <p>Znajdujemy się w samym sercu Gdyni, przy ul. Morskiej 20 – w dogodnej lokalizacji, z łatwym dojazdem zarówno komunikacją miejską, jak i samochodem. To spokojna przestrzeń, w której możesz na chwilę oderwać się od codzienności i w pełni się zrelaksować.</p>
-  <script type="text/javascript" src="https://booksy.com/widget/code.js?id=303989&country=pl&lang=pl"></script>
 
 <div class="container">
 <div class="carousel">
   <div class="slides-wrapper" id="slides">
-    <div class="slide" style="background-image: url('assets/photo/personal/0.jpg')">
+    <div class="slide" style="background-image: url('assets/photo/personal/0.webp')">
       <h2 class="title">Aleksandr Kuchta</h2>
       <div class="slide-content">
-        <h3 class="description">zapraszamy na masaz</h3>
+        <h3 class="description">Zapraszamy na masaż</h3>
         <h3 class="description">+48 519 384 960</h3>
         <button class="btn" onclick="window.open('https://twojmasazystagdynia.booksy.com/a/', '_blank')">Zarezerwuj</button>
       </div>
     </div>
 
-    <div class="slide" style="background-image: url('assets/photo/personal/123.jpg')">
+    <div class="slide" style="background-image: url('assets/photo/personal/123.webp')">
       <h2 class="title">Tetiana Klimenko</h2>
       <div class="slide-content">
-        <h3 class="description">zapraszamy na masaz</h3>
+        <h3 class="description">Zapraszamy na masaż</h3>
         <h3 class="description">+48 504 940 056</h3>
         <button class="btn" onclick="window.open('https://twojmasazystagdynia.booksy.com/a/', '_blank')">Zarezerwuj</button>
       </div>
@@ -92,6 +89,7 @@
 
 <div class="controls" id="dots"></div>
 </div>
+</section>
 
 
 <section id="services">
@@ -114,6 +112,7 @@
     <h3>Masaż TAILORED MASSAGE</h3>
     <p>Kompliacia różnych rodzaji masażu podczas jedneg zabieg dostosowane do potrzeb organizmu pacjent. Masaż dopasowany do Ciebie. Masażysta wybiera najlepsze techniki, by pomóc Twojemu ciału dokładnie tam, gdzie trzeba.</p>
     <div class="price-list"></div>
+  </div>
   </div>
 </section>
 
@@ -151,12 +150,42 @@
     
     <div class="gallery-scroll">
 
-    <script>
-      for(let i = 1; i <= 36; i++) {
-        const ext = [0, 5, 15, 16].includes(i) ? 'jpg' : 'jpeg';
-        document.write(`<div class="gallery-item" data-index="${i}"><img src="assets/photo/${i}.${ext}" alt="Масажна процедура" loading="lazy"></div>`);
-      }
-    </script>
+      <div class="gallery-item" data-index="1"><img src="assets/photo/gallery/thumb/1.webp" data-full="assets/photo/gallery/full/1.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 1" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="2"><img src="assets/photo/gallery/thumb/2.webp" data-full="assets/photo/gallery/full/2.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 2" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="3"><img src="assets/photo/gallery/thumb/3.webp" data-full="assets/photo/gallery/full/3.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 3" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="4"><img src="assets/photo/gallery/thumb/4.webp" data-full="assets/photo/gallery/full/4.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 4" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="5"><img src="assets/photo/gallery/thumb/5.webp" data-full="assets/photo/gallery/full/5.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 5" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="6"><img src="assets/photo/gallery/thumb/6.webp" data-full="assets/photo/gallery/full/6.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 6" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="7"><img src="assets/photo/gallery/thumb/7.webp" data-full="assets/photo/gallery/full/7.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 7" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="8"><img src="assets/photo/gallery/thumb/8.webp" data-full="assets/photo/gallery/full/8.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 8" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="9"><img src="assets/photo/gallery/thumb/9.webp" data-full="assets/photo/gallery/full/9.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 9" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="10"><img src="assets/photo/gallery/thumb/10.webp" data-full="assets/photo/gallery/full/10.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 10" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="11"><img src="assets/photo/gallery/thumb/11.webp" data-full="assets/photo/gallery/full/11.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 11" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="12"><img src="assets/photo/gallery/thumb/12.webp" data-full="assets/photo/gallery/full/12.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 12" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="13"><img src="assets/photo/gallery/thumb/13.webp" data-full="assets/photo/gallery/full/13.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 13" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="14"><img src="assets/photo/gallery/thumb/14.webp" data-full="assets/photo/gallery/full/14.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 14" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="15"><img src="assets/photo/gallery/thumb/15.webp" data-full="assets/photo/gallery/full/15.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 15" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="16"><img src="assets/photo/gallery/thumb/16.webp" data-full="assets/photo/gallery/full/16.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 16" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="17"><img src="assets/photo/gallery/thumb/17.webp" data-full="assets/photo/gallery/full/17.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 17" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="18"><img src="assets/photo/gallery/thumb/18.webp" data-full="assets/photo/gallery/full/18.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 18" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="19"><img src="assets/photo/gallery/thumb/19.webp" data-full="assets/photo/gallery/full/19.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 19" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="20"><img src="assets/photo/gallery/thumb/20.webp" data-full="assets/photo/gallery/full/20.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 20" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="21"><img src="assets/photo/gallery/thumb/21.webp" data-full="assets/photo/gallery/full/21.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 21" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="22"><img src="assets/photo/gallery/thumb/22.webp" data-full="assets/photo/gallery/full/22.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 22" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="23"><img src="assets/photo/gallery/thumb/23.webp" data-full="assets/photo/gallery/full/23.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 23" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="24"><img src="assets/photo/gallery/thumb/24.webp" data-full="assets/photo/gallery/full/24.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 24" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="25"><img src="assets/photo/gallery/thumb/25.webp" data-full="assets/photo/gallery/full/25.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 25" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="26"><img src="assets/photo/gallery/thumb/26.webp" data-full="assets/photo/gallery/full/26.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 26" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="27"><img src="assets/photo/gallery/thumb/27.webp" data-full="assets/photo/gallery/full/27.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 27" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="28"><img src="assets/photo/gallery/thumb/28.webp" data-full="assets/photo/gallery/full/28.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 28" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="29"><img src="assets/photo/gallery/thumb/29.webp" data-full="assets/photo/gallery/full/29.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 29" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="30"><img src="assets/photo/gallery/thumb/30.webp" data-full="assets/photo/gallery/full/30.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 30" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="31"><img src="assets/photo/gallery/thumb/31.webp" data-full="assets/photo/gallery/full/31.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 31" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="32"><img src="assets/photo/gallery/thumb/32.webp" data-full="assets/photo/gallery/full/32.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 32" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="33"><img src="assets/photo/gallery/thumb/33.webp" data-full="assets/photo/gallery/full/33.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 33" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="34"><img src="assets/photo/gallery/thumb/34.webp" data-full="assets/photo/gallery/full/34.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 34" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="35"><img src="assets/photo/gallery/thumb/35.webp" data-full="assets/photo/gallery/full/35.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 35" loading="lazy" decoding="async"></div>
+      <div class="gallery-item" data-index="36"><img src="assets/photo/gallery/thumb/36.webp" data-full="assets/photo/gallery/full/36.webp" alt="Masaż w salonie Twój Masażysta Gdynia – zdjęcie 36" loading="lazy" decoding="async"></div>
 </div>
 
     <button class="scroll-arrow scroll-right" id="scroll-right">›</button>
@@ -183,7 +212,7 @@
     <h3>Komunikacją</h3>
     <p><strong>Adres</strong> <a href="https://maps.app.goo.gl/9mfvKtdtnaEhTJS19">ul. Morska 20, Gdynia</a> </p>
     <p><strong>Godziny pracy</strong> <a href="https://maps.app.goo.gl/9mfvKtdtnaEhTJS19">Codziennie 10:00–21:30</a> </p>
-    <p><strong>Telefon</strong> <a href="tel:519384960">519 384 960 Aleksandr</a></p>
+    <p><strong>Telefon</strong> <a href="tel:+48519384960">519 384 960 Aleksandr</a></p>
     <p><strong>Email</strong> <a href="mailto:gdyniatwojmasazysta@gmail.com">gdyniatwojmasazysta@gmail.com</a></p>
   </div>
   <div class="contact-box">
